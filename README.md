@@ -58,6 +58,15 @@ Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agen
 
 ## Skills
 
+### Universais, em inglês
+
+| Skill | Para quê |
+|---|---|
+| [git-workflow-safety](skills/git-workflow-safety/SKILL.md) | Git seguro para agentes: nunca perder trabalho, conferir antes de comando destrutivo |
+| [performance-profiling](skills/performance-profiling/SKILL.md) | Medir primeiro, achar o gargalo real e provar o ganho |
+| [accessibility-audit](skills/accessibility-audit/SKILL.md) | Auditoria WCAG: teclado, foco, contraste, rótulos e leitor de tela |
+| [database-migrations](skills/database-migrations/SKILL.md) | Migração sem downtime: expand-contract, backfill, locks e rollback que funciona |
+
 ### Brasil e negócio
 
 | Skill | Para quê |
