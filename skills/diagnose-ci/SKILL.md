@@ -1,5 +1,5 @@
 ---
-name: diagnosticar-ci
+name: diagnose-ci
 description: Diagnostica job ou pipeline de CI que quebra, fica vermelho no PR, falha só no runner ou passa ao reexecutar. Use para comparar execução local e CI, isolar configuração, ambiente ou teste intermitente e confirmar o resultado no SHA corrigido.
 license: MIT
 ---
