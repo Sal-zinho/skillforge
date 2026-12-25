@@ -51,11 +51,11 @@ npx skills add Sal-zinho/skillforge
 ```bash
 git clone https://github.com/Sal-zinho/skillforge.git
 cd skillforge
-node scripts/instalar.js --list
-node scripts/instalar.js whatsapp-baileys-bot pix-checkout
-node scripts/instalar.js --agents
-node scripts/instalar.js --rules
-node scripts/instalar.js --tudo --agentes --regras
+node scripts/install.js --list
+node scripts/install.js whatsapp-baileys-bot pix-checkout
+node scripts/install.js --agents
+node scripts/install.js --rules
+node scripts/install.js --tudo --agentes --regras
 ```
 
 Picking a skill installs only that skill. `--all` selects every skill; add `--agents` and `--rules` if you want those categories too. Both flags also work on their own.

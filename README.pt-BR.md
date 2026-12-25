@@ -55,11 +55,11 @@ npx skills add Sal-zinho/skillforge
 ```bash
 git clone https://github.com/Sal-zinho/skillforge.git
 cd skillforge
-node scripts/instalar.js --listar
-node scripts/instalar.js whatsapp-baileys-bot pix-checkout
-node scripts/instalar.js --agentes
-node scripts/instalar.js --regras
-node scripts/instalar.js --tudo --agentes --regras
+node scripts/install.js --listar
+node scripts/install.js whatsapp-baileys-bot pix-checkout
+node scripts/install.js --agentes
+node scripts/install.js --regras
+node scripts/install.js --tudo --agentes --regras
 ```
 
 Escolher uma skill instala só aquela skill. `--tudo` seleciona todas as skills; acrescente `--agentes` e `--regras` se quiser essas categorias também. As duas opções funcionam sozinhas.
