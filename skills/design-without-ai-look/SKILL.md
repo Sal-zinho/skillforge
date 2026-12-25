@@ -1,5 +1,5 @@
 ---
-name: design-sem-cara-de-ia
+name: design-without-ai-look
 description: Cria e revisa interface web sem cara de template gerado por IA, com tipografia, cor, espaçamento e hierarquia de verdade. Use quando o usuário pedir landing page, site bonito, melhorar visual, design de interface, ou disser que está genérico, feio ou com cara de IA.
 license: MIT
 ---
