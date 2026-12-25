@@ -4,43 +4,43 @@
 npx skills add Sal-zinho/claude-code-skills-br
 ```
 
-Sistema completo para o [Claude Code](https://claude.com/claude-code) em português: skills, agents, hooks, regras, memória de projeto e segurança de configuração, feitos para a realidade de quem programa no Brasil.
+Universal, battle-tested skills for [Claude Code](https://claude.com/claude-code) and other coding agents: git safety, performance profiling, accessibility, database migrations, debugging, tests, agents, hooks, rules, project memory and configuration safety. English is the primary language of this project, and the universal skills work anywhere, in any stack.
 
-O ecossistema de skills é quase todo em inglês e pensado para outra realidade. Aqui tem bot de WhatsApp, Pix, loja virtual brasileira e o resto do dia a dia, junto das skills que todo mundo procura: design sem cara de IA, texto humano, copy que vende, pesquisa verificada, depuração e testes. Tudo original, testado e aberto para a comunidade contribuir.
+Portuguese is the additional language: further down you will find a bonus section with Brazil-specific skills nobody else covers, such as WhatsApp bots, Pix payments and Brazilian online stores. Everything is original, tested, and open for the community to contribute.
 
-[English version](README.en.md)
+[Versão em português](README.pt-BR.md)
 
-## Antes e depois
+## Before and after
 
-Exemplo ilustrativo, com dois pedidos comuns de quem programa no Brasil:
+Illustrative example, with two common requests to a coding agent:
 
-**Pedido:** "gera o Pix copia e cola pra minha loja e faz um bot de WhatsApp que responde os clientes"
+**Request:** "clean up this branch and add a column to the users table"
 
-| | Sem a skill | Com a skill |
+| | Without the skill | With the skill |
 |---|---|---|
-| Pix | Payload montado de cabeça, com campo inventado e CRC errado: o banco recusa o código e você só descobre no teste com cliente | Payload no padrão EMV/BR Code com CRC16 calculado pelo gerador incluído na skill `pix-checkout`, pronto pra validar no app do banco |
-| WhatsApp | Bot com Baileys que perde a sessão a cada reinício e pede QR de novo, sem tratamento de queda | Sessão persistida em disco, reconexão automática com backoff e pareamento que sobrevive a restart, como manda a skill `whatsapp-baileys-bot` |
+| Git | `git reset --hard` and a force-push from memory, uncommitted work gone, no backup branch | Inspect first, precise staging, secret scan, `--force-with-lease`, backup branch and reflog recovery path, as `git-workflow-safety` prescribes |
+| Database | One big migration that locks the table and cannot roll back | Expand-contract, batched idempotent backfill, concurrent index and a rehearsed rollback, as `database-migrations` prescribes |
 
-A diferença não é o modelo ficar mais esperto: é ele parar de improvisar onde o Brasil tem regra própria e seguir o procedimento testado.
+The difference is not the model getting smarter: it is the model stopping improvising where a real standard exists and following a tested procedure instead.
 
-## Como instalar
+## Install
 
-### Como plugin, tudo de uma vez
+### As a plugin, everything at once
 
 ```
 /plugin marketplace add Sal-zinho/claude-code-skills-br
 /plugin install claude-code-skills-br@skills-br
 ```
 
-Instala skills, agents e o hook de proteção contra comando destrutivo.
+Installs skills, agents and the destructive-command protection hook.
 
-### Pelo instalador de skills
+### With the skills installer
 
 ```bash
 npx skills add Sal-zinho/claude-code-skills-br
 ```
 
-### Manual, só o que você quer
+### Manual, only what you want
 
 ```bash
 git clone https://github.com/Sal-zinho/claude-code-skills-br.git
@@ -52,96 +52,102 @@ node scripts/instalar.js --regras
 node scripts/instalar.js --tudo --agentes --regras
 ```
 
-Escolher uma skill instala só aquela skill. `--tudo` seleciona todas as skills; acrescente `--agentes` e `--regras` se quiser essas categorias também. As duas opções funcionam sozinhas.
+Picking a skill installs only that skill. `--tudo` selects every skill; add `--agentes` and `--regras` if you want those categories too. Both flags also work on their own.
 
-Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agentes e regras que já existem no destino são pulados por padrão. Use `--sobrescrever` apenas quando quiser atualizar os itens selecionados. Depois reinicie o Claude Code e peça normalmente, em português: a skill certa é acionada pela descrição.
+Use `--projeto` to install into `./.claude` instead of `~/.claude`. Skills, agents and rules that already exist at the destination are skipped by default. Use `--sobrescrever` only when you want to update selected items. Then restart Claude Code and just ask normally: the right skill triggers from its description.
+
+The skills use the open [Agent Skills](https://agentskills.io/specification) format, so they also work in other compatible agents (Codex, Copilot, Cursor and friends): install the folders you want wherever that agent documents its skills directory.
 
 ## Skills
 
-### Universais, em inglês
+### Universal, in English
 
-| Skill | Para quê |
+| Skill | What it does |
 |---|---|
-| [git-workflow-safety](skills/git-workflow-safety/SKILL.md) | Git seguro para agentes: nunca perder trabalho, conferir antes de comando destrutivo |
-| [performance-profiling](skills/performance-profiling/SKILL.md) | Medir primeiro, achar o gargalo real e provar o ganho |
-| [accessibility-audit](skills/accessibility-audit/SKILL.md) | Auditoria WCAG: teclado, foco, contraste, rótulos e leitor de tela |
-| [database-migrations](skills/database-migrations/SKILL.md) | Migração sem downtime: expand-contract, backfill, locks e rollback que funciona |
+| [git-workflow-safety](skills/git-workflow-safety/SKILL.md) | Safe git for agents: never lose work, check before destructive commands, clean branches and history |
+| [performance-profiling](skills/performance-profiling/SKILL.md) | Measure first, profile the hot path, fix the real bottleneck and prove the gain |
+| [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG audit that catches real barriers: keyboard, focus, contrast, labels and screen readers |
+| [database-migrations](skills/database-migrations/SKILL.md) | Zero-downtime migrations: expand-contract, backfills, locks and a rollback that actually works |
 
-### Brasil e negócio
+### Build and fix
 
-| Skill | Para quê |
+| Skill | What it does |
 |---|---|
-| [whatsapp-baileys-bot](skills/whatsapp-baileys-bot/SKILL.md) | Bot de WhatsApp com Baileys: pareamento, sessão, comandos, figurinhas e reconexão |
-| [pix-checkout](skills/pix-checkout/SKILL.md) | Checkout Pix direto, com gerador de payload incluído |
-| [loja-virtual-br](skills/loja-virtual-br/SKILL.md) | Loja virtual brasileira com catálogo, checkout e entrega digital |
-| [copy-que-vende](skills/copy-que-vende/SKILL.md) | Copy de venda para página, anúncio, loja e WhatsApp |
+| [design-sem-cara-de-ia](skills/design-sem-cara-de-ia/SKILL.md) | Interfaces without the AI-template look |
+| [depuracao-sistematica](skills/depuracao-sistematica/SKILL.md) | Find the root cause before fixing |
+| [testes-que-importam](skills/testes-que-importam/SKILL.md) | Tests that catch real bugs |
+| [supabase-rls](skills/supabase-rls/SKILL.md) | Supabase Row Level Security done right |
+| [sql-e-dados](skills/sql-e-dados/SKILL.md) | Data modeling, queries and migrations without pain |
+| [deploy-vercel](skills/deploy-vercel/SKILL.md) | Vercel deploys without the traps |
+| [debug-windows](skills/debug-windows/SKILL.md) | PowerShell, encoding, PATH and the Windows classics |
 
-### Construir e corrigir
+### Validation, integrations and release
 
-| Skill | Para quê |
+| Skill | What it does |
 |---|---|
-| [design-sem-cara-de-ia](skills/design-sem-cara-de-ia/SKILL.md) | Interface sem cara de template gerado por IA |
-| [depuracao-sistematica](skills/depuracao-sistematica/SKILL.md) | Achar a causa do bug antes de corrigir |
-| [testes-que-importam](skills/testes-que-importam/SKILL.md) | Testes que pegam bug de verdade |
-| [supabase-rls](skills/supabase-rls/SKILL.md) | Supabase com Row Level Security do jeito certo |
-| [sql-e-dados](skills/sql-e-dados/SKILL.md) | Modelagem, consulta e migração sem dor |
-| [deploy-vercel](skills/deploy-vercel/SKILL.md) | Deploy na Vercel sem armadilha |
-| [debug-windows](skills/debug-windows/SKILL.md) | PowerShell, encoding, PATH e os clássicos do Windows |
+| [contrato-de-integracao](skills/contrato-de-integracao/SKILL.md) | Connect an API or webhook with a contract, failure scenarios and duplicate-effect protection |
+| [diagnosticar-ci](skills/diagnosticar-ci/SKILL.md) | Find the first causal error in the pipeline and verify the fix on the right commit |
+| [release-sem-surpresa](skills/release-sem-surpresa/SKILL.md) | Plan launch criteria, monitoring and rollback |
+| [validar-fluxo-real](skills/validar-fluxo-real/SKILL.md) | Verify what the user actually does and confirm the result after reload or reopen |
 
-### Validação, integrações e release
+These four are standalone and use the open [Agent Skills](https://agentskills.io/specification) format. In another compatible agent, install only the folders you want in its documented skills location. See the [evaluation scenarios](docs/avaliacao-skills-dev.md) for when each one should or should not trigger.
 
-| Skill | Para quê |
+### Write, research and produce
+
+| Skill | What it does |
 |---|---|
-| [contrato-de-integracao](skills/contrato-de-integracao/SKILL.md) | Conectar API ou webhook com contrato, cenários de falha e proteção contra efeitos duplicados |
-| [diagnosticar-ci](skills/diagnosticar-ci/SKILL.md) | Achar o primeiro erro causal no pipeline e verificar a correção no commit certo |
-| [release-sem-surpresa](skills/release-sem-surpresa/SKILL.md) | Planejar critérios de lançamento, observação e rollback |
-| [validar-fluxo-real](skills/validar-fluxo-real/SKILL.md) | Verificar o que a pessoa realmente faz e confirmar o resultado depois de recarregar ou reabrir |
-
-As quatro são autônomas e usam o formato aberto [Agent Skills](https://agentskills.io/specification). Em outro agente compatível, instale só as pastas desejadas no local de skills que ele documenta. Veja os [cenários de avaliação](docs/avaliacao-skills-dev.md) para testar quando cada uma deve ou não entrar em ação.
-
-### Escrever, pesquisar e produzir
-
-| Skill | Para quê |
-|---|---|
-| [texto-humano](skills/texto-humano/SKILL.md) | Tirar a cara de IA do texto, mantendo a sua voz |
-| [pesquisa-na-internet](skills/pesquisa-na-internet/SKILL.md) | Pesquisa com fonte verificada e número exato |
-| [video-tiktok](skills/video-tiktok/SKILL.md) | Vídeo vertical com narração em português e legendas |
-| [commit-ptbr](skills/commit-ptbr/SKILL.md) | Commit e PR em português |
-| [readme-ptbr](skills/readme-ptbr/SKILL.md) | README que funciona e atrai contribuidor |
+| [texto-humano](skills/texto-humano/SKILL.md) | Remove the AI smell from text, keeping your voice |
+| [pesquisa-na-internet](skills/pesquisa-na-internet/SKILL.md) | Research with verified sources and exact numbers |
 
 ### Meta
 
-| Skill | Para quê |
+| Skill | What it does |
 |---|---|
-| [criar-skill](skills/criar-skill/SKILL.md) | Criar skill nova no padrão oficial, com descrição que aciona certo |
-| [economia-de-contexto](skills/economia-de-contexto/SKILL.md) | Gastar menos contexto e token sem perder qualidade |
+| [criar-skill](skills/criar-skill/SKILL.md) | Create a new skill to the official standard, with a description that triggers right |
+| [economia-de-contexto](skills/economia-de-contexto/SKILL.md) | Spend less context and tokens without losing quality |
+
+### Bonus: Brazil and Portuguese
+
+Bonus skills written in Portuguese for Brazilian workflows. They are additional to the universal English core above, not a prerequisite for it.
+
+| Skill | What it does |
+|---|---|
+| [whatsapp-baileys-bot](skills/whatsapp-baileys-bot/SKILL.md) | WhatsApp bot with Baileys: pairing, session, commands, stickers and reconnect |
+| [pix-checkout](skills/pix-checkout/SKILL.md) | Direct Pix checkout, with payload generator included |
+| [loja-virtual-br](skills/loja-virtual-br/SKILL.md) | Brazilian online store with catalog, checkout and digital delivery |
+| [copy-que-vende](skills/copy-que-vende/SKILL.md) | Sales copy for pages, ads, stores and WhatsApp |
+| [video-tiktok](skills/video-tiktok/SKILL.md) | Vertical video with Portuguese narration and captions |
+| [commit-ptbr](skills/commit-ptbr/SKILL.md) | Commits and PRs in Portuguese |
+| [readme-ptbr](skills/readme-ptbr/SKILL.md) | READMEs that work and attract contributors |
+
+Illustrative bonus example: with `pix-checkout`, a Pix payload follows the EMV/BR Code standard with CRC16 from the bundled generator instead of invented fields a bank rejects; with `whatsapp-baileys-bot`, the Baileys session persists to disk and reconnects with backoff instead of asking for a QR code after every restart.
 
 ## Agents
 
-| Agent | Para quê |
+| Agent | What it does |
 |---|---|
-| [planejador](agents/planejador.md) | Plano executável antes de tarefa grande |
-| [revisor-de-codigo](agents/revisor-de-codigo.md) | Revisão focada em bug real |
-| [revisor-de-seguranca](agents/revisor-de-seguranca.md) | Vazamento de segredo, auth e RLS antes de publicar |
+| [planejador](agents/planejador.md) | Executable plan before a big task |
+| [revisor-de-codigo](agents/revisor-de-codigo.md) | Review focused on real bugs |
+| [revisor-de-seguranca](agents/revisor-de-seguranca.md) | Secret leaks, auth and RLS before publishing |
 
-## Sistema
+## System
 
-- **Regras** em [`rules/`](rules/comum.md): padrões sempre ativos, comum mais TypeScript e Python. Instale só o que usa.
-- **Memória de projeto** em [`memory/`](memory/README.md): decisões, aprendizados e estado em Markdown versionado, para a sessão seguinte não começar do zero.
-- **Hooks** em [`hooks/`](hooks/README.md): proteção contra comando destrutivo, lint ao editar e aviso ao terminar.
-- **Segurança** em [`security/`](security/README.md): varredura da sua configuração procurando segredo exposto e hook perigoso.
-- **Templates** em [`templates/`](templates/SKILL.template.md): skill nova e `CLAUDE.md` de projeto prontos para copiar.
+- **Rules** in [`rules/`](rules/comum.md): always-on standards, common plus TypeScript and Python. Install only what you use.
+- **Project memory** in [`memory/`](memory/README.md): decisions, lessons and state in versioned Markdown, so the next session does not start from zero.
+- **Hooks** in [`hooks/`](hooks/README.md): destructive-command protection, lint on edit, done notification.
+- **Security** in [`security/`](security/README.md): scans your configuration for exposed secrets and dangerous hooks.
+- **Templates** in [`templates/`](templates/SKILL.template.md): new skill and project `CLAUDE.md` ready to copy.
 
-O ciclo que o sistema incentiva: planejar, testar, implementar, revisar, verificar, lembrar e melhorar. Cada peça funciona sozinha; juntas, viram o jeito padrão de trabalhar.
+The cycle the system encourages: plan, test, implement, review, verify, remember, improve. Each piece works alone; together they become the default way of working.
 
-## Contribuir
+## Contributing
 
-Este repo cresce com a comunidade. Se você resolveu um problema que outros brasileiros também têm, transforme em skill e mande um PR. A skill [criar-skill](skills/criar-skill/SKILL.md) guia o processo no padrão deste repo.
+This repo grows with the community. If you solved a problem other developers also have, turn it into a skill and send a PR. The [criar-skill](skills/criar-skill/SKILL.md) skill walks you through this repo's standard. Universal skills in English are the priority; Portuguese Brazil-specific skills are welcome as a bonus.
 
-Passo a passo em [CONTRIBUTING.md](CONTRIBUTING.md). Issues marcadas como `good first issue` são o melhor ponto de partida.
+Step by step in [CONTRIBUTING.md](CONTRIBUTING.md). Issues labeled `good first issue` are the best starting point.
 
-Regras curtas: conteúdo original, testado de verdade, em português, sem segredo nenhum.
+Short rules: original content, actually tested, no secrets anywhere.
 
-## Licença
+## License
 
-[MIT](LICENSE). Use, copie e adapte.
+[MIT](LICENSE). Use, copy and adapt.
