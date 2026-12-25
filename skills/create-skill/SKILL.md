@@ -1,5 +1,5 @@
 ---
-name: criar-skill
+name: create-skill
 description: Cria skill nova para Claude Code no padrão oficial, com descrição que aciona certo e conteúdo testado. Use quando o usuário pedir para criar, melhorar ou revisar uma skill, transformar um fluxo repetido em skill, ou contribuir com este repositório.
 license: MIT
 ---
