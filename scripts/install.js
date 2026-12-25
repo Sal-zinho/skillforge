@@ -1,6 +1,6 @@
 #!/usr/bin/env node
-// Instalador manual e sem dependências da coleção.
-// Use --listar para ver as opções e as skills disponíveis.
+// Manual, dependency-free installer for the collection.
+// Use --list to see options and available skills.
 
 const fs = require("fs");
 const os = require("os");
@@ -8,8 +8,7 @@ const path = require("path");
 
 const raiz = path.join(__dirname, "..");
 const flags = new Set([
-  "--ajuda", "--help", "--listar", "--list", "--projeto", "--project", "--tudo", "--all",
-  "--agentes", "--agents", "--regras", "--rules", "--sobrescrever", "--overwrite",
+  "--help", "--list", "--project", "--all", "--agents", "--rules", "--overwrite",
 ]);
 
 function listar(pasta, diretorios) {
@@ -22,18 +21,13 @@ function listar(pasta, diretorios) {
 function ajuda() {
   console.log([
     "",
-    "Uso: node scripts/instalar.js [skill ...] [opções]",
-    "  --list          list available skills without installing (alias: --listar)",
-    "  --all           select every skill (alias: --tudo)",
-    "  --agents        install the bundled agents (alias: --agentes)",
-    "  --rules         install the bundled rules (alias: --regras)",
-    "  --project       use ./.claude instead of ~/.claude (alias: --projeto)",
-    "  --overwrite     allow updating existing files (alias: --sobrescrever)",
-    "  --tudo          seleciona todas as skills",
-    "  --agentes       instala os agentes do pacote",
-    "  --regras        instala as regras do pacote",
-    "  --projeto       usa ./.claude em vez de ~/.claude",
-    "  --sobrescrever  permite atualizar arquivos existentes",
+    "Usage: node scripts/install.js [skill ...] [options]",
+    "  --list          list available skills without installing",
+    "  --all           select every skill",
+    "  --agents        install the bundled agents",
+    "  --rules         install the bundled rules",
+    "  --project       use ./.claude instead of ~/.claude",
+    "  --overwrite     allow updating existing files",
   ].join("\n"));
 }
 
@@ -50,22 +44,22 @@ function existe(destino) {
 function executar(args) {
   const desconhecidas = args.filter((arg) => arg.startsWith("-") && !flags.has(arg));
   if (desconhecidas.length) {
-    throw new Error("Opção desconhecida: " + desconhecidas.join(", ") + ". Use --listar.");
+    throw new Error("Unknown option: " + desconhecidas.join(", ") + ". Use --list.");
   }
 
   const pedidos = [...new Set(args.filter((arg) => !arg.startsWith("-")))];
-  const tudo = args.includes("--tudo") || args.includes("--all");
-  const comAgentes = args.includes("--agentes") || args.includes("--agents");
-  const comRegras = args.includes("--regras") || args.includes("--rules");
-  const sobrescrever = args.includes("--sobrescrever") || args.includes("--overwrite");
+  const tudo = args.includes("--all");
+  const comAgentes = args.includes("--agents");
+  const comRegras = args.includes("--rules");
+  const sobrescrever = args.includes("--overwrite");
 
-  if (args.includes("--ajuda") || args.includes("--help")) {
+  if (args.includes("--help")) {
     ajuda();
     return;
   }
 
-  if (args.includes("--listar") || args.includes("--list") || (!pedidos.length && !tudo && !comAgentes && !comRegras)) {
-    console.log("Skills disponíveis:\n  " + listar("skills", true).join("\n  "));
+  if (args.includes("--list") || (!pedidos.length && !tudo && !comAgentes && !comRegras)) {
+    console.log(Available skills:\n  " + listar("skills", true).join("\n  "));
     ajuda();
     return;
   }
@@ -73,13 +67,13 @@ function executar(args) {
   const skills = tudo || pedidos.length ? listar("skills", true) : [];
   const invalidas = pedidos.filter((skill) => !skills.includes(skill));
   if (invalidas.length) {
-    throw new Error("Skill não encontrada: " + invalidas.join(", ") + ". Use --listar.");
+    throw new Error("Skill not found: " + invalidas.join(", ") + ". Use --list.");
   }
 
   const escolhidas = tudo ? skills : pedidos;
   const agentes = comAgentes ? listar("agents", false) : [];
   const regras = comRegras ? listar("rules", false) : [];
-  const destinoBase = path.join((args.includes("--projeto") || args.includes("--project")) ? process.cwd() : os.homedir(), ".claude");
+  const destinoBase = path.join(args.includes("--project") ? process.cwd() : os.homedir(), ".claude");
 
   let instalados = 0;
   let preservados = 0;
@@ -89,7 +83,7 @@ function executar(args) {
     const destino = path.join(destinoBase, pasta, nome);
     const preservar = () => {
       preservados++;
-      console.log("preservado (já existe): " + destino);
+      console.log(kept (already exists): " + destino);
     };
 
     if (!sobrescrever && existe(destino)) {
@@ -115,13 +109,13 @@ function executar(args) {
     console.log(tipo + ": " + destino);
   }
 
-  for (const skill of escolhidas) copiar("skills", skill, "skill instalada", true);
-  for (const agente of agentes) copiar("agents", agente, "agente instalado", false);
-  for (const regra of regras) copiar("rules", regra, "regra instalada", false);
+  for (const skill of escolhidas) copiar("skills", skill, "skill installed", true);
+  for (const agente of agentes) copiar("agents", agente, "agent installed", false);
+  for (const regra of regras) copiar("rules", regra, "rule installed", false);
 
-  console.log("\nDestino: " + destinoBase);
-  console.log(instalados + " instalado(s), " + preservados + " preservado(s).");
-  if (instalados) console.log("Reinicie o Claude Code para carregar.");
+  console.log(\nDestination: " + destinoBase);
+  console.log(instalados +  installed, " + preservados + " kept.");
+  if (instalados) console.log("Restart your agent to load.");
 }
 
 try {
