@@ -1,10 +1,27 @@
 # Claude Code Skills BR
 
+```bash
+npx skills add Sal-zinho/claude-code-skills-br
+```
+
 Sistema completo para o [Claude Code](https://claude.com/claude-code) em português: skills, agents, hooks, regras, memória de projeto e segurança de configuração, feitos para a realidade de quem programa no Brasil.
 
 O ecossistema de skills é quase todo em inglês e pensado para outra realidade. Aqui tem bot de WhatsApp, Pix, loja virtual brasileira e o resto do dia a dia, junto das skills que todo mundo procura: design sem cara de IA, texto humano, copy que vende, pesquisa verificada, depuração e testes. Tudo original, testado e aberto para a comunidade contribuir.
 
 [English version](README.en.md)
+
+## Antes e depois
+
+Exemplo ilustrativo, com dois pedidos comuns de quem programa no Brasil:
+
+**Pedido:** "gera o Pix copia e cola pra minha loja e faz um bot de WhatsApp que responde os clientes"
+
+| | Sem a skill | Com a skill |
+|---|---|---|
+| Pix | Payload montado de cabeça, com campo inventado e CRC errado: o banco recusa o código e você só descobre no teste com cliente | Payload no padrão EMV/BR Code com CRC16 calculado pelo gerador incluído na skill `pix-checkout`, pronto pra validar no app do banco |
+| WhatsApp | Bot com Baileys que perde a sessão a cada reinício e pede QR de novo, sem tratamento de queda | Sessão persistida em disco, reconexão automática com backoff e pareamento que sobrevive a restart, como manda a skill `whatsapp-baileys-bot` |
+
+A diferença não é o modelo ficar mais esperto: é ele parar de improvisar onde o Brasil tem regra própria e seguir o procedimento testado.
 
 ## Como instalar
 
