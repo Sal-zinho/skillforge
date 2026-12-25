@@ -2,7 +2,7 @@
 
 [![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Compatible agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple)](https://agentskills.io/specification)
+[![Compatible agents](https://img.shields.io/badge/agents-Muse%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Gemini%20CLI-purple)](https://agentskills.io/specification)
 
 ```bash
 npx skills add Sal-zinho/skillforge
@@ -10,7 +10,7 @@ npx skills add Sal-zinho/skillforge
 
 If Skillforge prevented a bug or saved you tokens today, leave a ⭐ at the top so other developers can find it. [Share on X](https://twitter.com/intent/tweet?text=Skillforge%3A%2027%20universal%20agent%20skills%2C%20including%20a%20subagent%20team%20with%20a%20Lead%20Reviewer%20that%20rejects%20AI%20slop.&url=https%3A%2F%2Fgithub.com%2FSal-zinho%2Fskillforge)
 
-Universal, battle-tested skills for [Claude Code](https://claude.com/claude-code) and other coding agents: git safety, performance profiling, accessibility, database migrations, debugging, tests, agents, hooks, rules, project memory and configuration safety. English is the primary language of this project, and the universal skills work anywhere, in any stack.
+Universal, battle-tested skills for Muse, [Claude Code](https://claude.com/claude-code) and other coding agents: git safety, performance profiling, accessibility, database migrations, debugging, tests, agents, hooks, rules, project memory and configuration safety. English is the primary language of this project, and the universal skills work anywhere, in any stack.
 
 Portuguese is the additional language: further down you will find a bonus section with Brazil-specific skills nobody else covers, such as WhatsApp bots, Pix payments and Brazilian online stores. Everything is original, tested, and open for the community to contribute.
 
@@ -60,9 +60,9 @@ node scripts/instalar.js --tudo --agentes --regras
 
 Picking a skill installs only that skill. `--tudo` selects every skill; add `--agentes` and `--regras` if you want those categories too. Both flags also work on their own.
 
-Use `--projeto` to install into `./.claude` instead of `~/.claude`. Skills, agents and rules that already exist at the destination are skipped by default. Use `--sobrescrever` only when you want to update selected items. Then restart Claude Code and just ask normally: the right skill triggers from its description.
+Use `--projeto` to install into `./.claude` instead of `~/.claude`. Skills, agents and rules that already exist at the destination are skipped by default. Use `--sobrescrever` only when you want to update selected items. Then restart your agent (Muse, Claude Code, Codex, Cursor, Copilot or Gemini CLI) and just ask normally: the right skill triggers from its description.
 
-The skills use the open [Agent Skills](https://agentskills.io/specification) format, so they also work in other compatible agents (Codex, Copilot, Cursor and friends): install the folders you want wherever that agent documents its skills directory.
+The skills use the open [Agent Skills](https://agentskills.io/specification) format, so they are compatible with Muse, Claude Code, Codex, Cursor, Copilot and Gemini CLI: install the folders you want wherever that agent documents its skills directory.
 
 ## Skills
 

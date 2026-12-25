@@ -2,7 +2,7 @@
 
 [![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
-[![Agentes compatíveis](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple)](https://agentskills.io/specification)
+[![Agentes compatíveis](https://img.shields.io/badge/agents-Muse%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Gemini%20CLI-purple)](https://agentskills.io/specification)
 
 ```bash
 npx skills add Sal-zinho/skillforge
@@ -12,11 +12,13 @@ Se o Skillforge evitou um bug ou economizou tokens hoje, deixe uma ⭐ no topo p
 
 Versão adicional em português. A versão principal, universal e em inglês, é o [README.md](README.md).
 
-Sistema completo para o [Claude Code](https://claude.com/claude-code) em português: skills, agents, hooks, regras, memória de projeto e segurança de configuração, feitos para a realidade de quem programa no Brasil.
+Sistema completo para Muse, [Claude Code](https://claude.com/claude-code) e outros agentes, em português: skills, agents, hooks, regras, memória de projeto e segurança de configuração, feitos para a realidade de quem programa no Brasil.
 
 O ecossistema de skills é quase todo em inglês e pensado para outra realidade. Aqui tem bot de WhatsApp, Pix, loja virtual brasileira e o resto do dia a dia, junto das skills que todo mundo procura: design sem cara de IA, texto humano, copy que vende, pesquisa verificada, depuração e testes. Tudo original, testado e aberto para a comunidade contribuir.
 
 [English version](README.md)
+
+As skills seguem o formato aberto Agent Skills (`SKILL.md`), compatível com Muse, Claude Code, Codex, Cursor, Copilot e Gemini CLI.
 
 ## Antes e depois
 
@@ -62,7 +64,7 @@ node scripts/instalar.js --tudo --agentes --regras
 
 Escolher uma skill instala só aquela skill. `--tudo` seleciona todas as skills; acrescente `--agentes` e `--regras` se quiser essas categorias também. As duas opções funcionam sozinhas.
 
-Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agentes e regras que já existem no destino são pulados por padrão. Use `--sobrescrever` apenas quando quiser atualizar os itens selecionados. Depois reinicie o Claude Code e peça normalmente, em português: a skill certa é acionada pela descrição.
+Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agentes e regras que já existem no destino são pulados por padrão. Use `--sobrescrever` apenas quando quiser atualizar os itens selecionados. Depois reinicie seu agente (Muse, Claude Code, Codex, Cursor, Copilot ou Gemini CLI) e peça normalmente, em português: a skill certa é acionada pela descrição.
 
 ## Skills
 
