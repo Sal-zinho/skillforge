@@ -1,5 +1,5 @@
 ---
-name: loja-virtual-br
+name: brazil-online-store
 description: Monta e corrige loja virtual brasileira, principalmente de produto digital, com catálogo, checkout, pedido no servidor e entrega registrada. Use quando o usuário pedir loja online, catálogo, checkout, entrega automática, painel de pedidos ou produto que não abre.
 license: MIT
 ---
