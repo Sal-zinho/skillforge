@@ -68,6 +68,7 @@ The skills use the open [Agent Skills](https://agentskills.io/specification) for
 | [performance-profiling](skills/performance-profiling/SKILL.md) | Measure first, profile the hot path, fix the real bottleneck and prove the gain |
 | [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG audit that catches real barriers: keyboard, focus, contrast, labels and screen readers |
 | [database-migrations](skills/database-migrations/SKILL.md) | Zero-downtime migrations: expand-contract, backfills, locks and a rollback that actually works |
+| [subagent-team](skills/subagent-team/SKILL.md) | Subagent team with personalities (Thinker, Researcher, Anti-Sycophant, Builder, Skeptic) and a demanding Lead Reviewer who rejects AI slop and sends work back until it clears the bar |
 
 ### Build and fix
 
