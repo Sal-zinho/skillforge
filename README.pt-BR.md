@@ -1,8 +1,14 @@
 # Skillforge
 
+[![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
+[![Licença: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Agentes compatíveis](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple)](https://agentskills.io/specification)
+
 ```bash
 npx skills add Sal-zinho/skillforge
 ```
+
+Se o Skillforge evitou um bug ou economizou tokens hoje, deixe uma ⭐ no topo para ajudar outros devs a encontrarem o projeto. [Compartilhar no X](https://twitter.com/intent/tweet?text=Skillforge%3A%2027%20skills%20universais%20para%20agentes%2C%20com%20um%20time%20de%20subagentes%20que%20rejeita%20AI%20slop.&url=https%3A%2F%2Fgithub.com%2FSal-zinho%2Fskillforge)
 
 Versão adicional em português. A versão principal, universal e em inglês, é o [README.md](README.md).
 
@@ -136,6 +142,13 @@ As quatro são autônomas e usam o formato aberto [Agent Skills](https://agentsk
 - **Templates** em [`templates/`](templates/SKILL.template.md): skill nova e `CLAUDE.md` de projeto prontos para copiar.
 
 O ciclo que o sistema incentiva: planejar, testar, implementar, revisar, verificar, lembrar e melhorar. Cada peça funciona sozinha; juntas, viram o jeito padrão de trabalhar.
+
+## Exemplos e guias
+
+- [Log de rejeição do subagent-team](examples/subagent-team-rejection-log.md) — exemplo ilustrativo, em inglês, do Lead Reviewer rejeitando AI slop e da segunda rodada corrigida.
+- [Exemplo de webhook Pix](examples/pix-webhook-example.md) — exemplo ilustrativo do bônus Brasil: verificar, deduplicar e confirmar um webhook de pagamento Pix.
+- [Evite migrations destrutivas](docs/avoid-destructive-migrations.md) — guia em inglês: expand-contract em vez de derrubar a produção.
+- [Baileys reconectando sem QR novo](docs/baileys-reconnect-without-qr.md) — guia do bônus Brasil, em inglês: sessão persistida e reconexão com backoff.
 
 ## Contribuir
 

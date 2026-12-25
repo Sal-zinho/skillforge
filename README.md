@@ -1,8 +1,14 @@
 # Skillforge
 
+[![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
+[![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
+[![Compatible agents](https://img.shields.io/badge/agents-Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot-purple)](https://agentskills.io/specification)
+
 ```bash
 npx skills add Sal-zinho/skillforge
 ```
+
+If Skillforge prevented a bug or saved you tokens today, leave a ⭐ at the top so other developers can find it. [Share on X](https://twitter.com/intent/tweet?text=Skillforge%3A%2027%20universal%20agent%20skills%2C%20including%20a%20subagent%20team%20with%20a%20Lead%20Reviewer%20that%20rejects%20AI%20slop.&url=https%3A%2F%2Fgithub.com%2FSal-zinho%2Fskillforge)
 
 Universal, battle-tested skills for [Claude Code](https://claude.com/claude-code) and other coding agents: git safety, performance profiling, accessibility, database migrations, debugging, tests, agents, hooks, rules, project memory and configuration safety. English is the primary language of this project, and the universal skills work anywhere, in any stack.
 
@@ -140,6 +146,13 @@ Illustrative bonus example: with `pix-checkout`, a Pix payload follows the EMV/B
 - **Templates** in [`templates/`](templates/SKILL.template.md): new skill and project `CLAUDE.md` ready to copy.
 
 The cycle the system encourages: plan, test, implement, review, verify, remember, improve. Each piece works alone; together they become the default way of working.
+
+## Examples and guides
+
+- [Subagent-team rejection log](examples/subagent-team-rejection-log.md) — illustrative example of the Lead Reviewer rejecting AI slop and the corrected second round.
+- [Pix webhook example](examples/pix-webhook-example.md) — illustrative Brazil bonus example: verify, deduplicate and confirm a Pix payment webhook.
+- [Avoid destructive database migrations](docs/avoid-destructive-migrations.md) — expand-contract instead of dropping your way into downtime.
+- [Baileys reconnect without a new QR code](docs/baileys-reconnect-without-qr.md) — Brazil bonus guide: persist the session and reconnect with backoff.
 
 ## Contributing
 
