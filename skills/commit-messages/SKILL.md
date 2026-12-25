@@ -1,5 +1,5 @@
 ---
-name: commit-ptbr
+name: commit-messages
 description: Escreve mensagem de commit e descrição de pull request em português, no padrão Conventional Commits. Use quando o usuário pedir commit, mensagem de commit, descrição de PR ou resumir mudanças para o Git.
 license: MIT
 ---
