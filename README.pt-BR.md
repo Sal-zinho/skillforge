@@ -82,18 +82,18 @@ Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agen
 |---|---|
 | [whatsapp-baileys-bot](skills/whatsapp-baileys-bot/SKILL.md) | Bot de WhatsApp com Baileys: pareamento, sessão, comandos, figurinhas e reconexão |
 | [pix-checkout](skills/pix-checkout/SKILL.md) | Checkout Pix direto, com gerador de payload incluído |
-| [loja-virtual-br](skills/loja-virtual-br/SKILL.md) | Loja virtual brasileira com catálogo, checkout e entrega digital |
-| [copy-que-vende](skills/copy-que-vende/SKILL.md) | Copy de venda para página, anúncio, loja e WhatsApp |
+| [brazil-online-store](skills/brazil-online-store/SKILL.md) | Loja virtual brasileira com catálogo, checkout e entrega digital |
+| [copy-that-sells](skills/copy-that-sells/SKILL.md) | Copy de venda para página, anúncio, loja e WhatsApp |
 
 ### Construir e corrigir
 
 | Skill | Para quê |
 |---|---|
-| [design-sem-cara-de-ia](skills/design-sem-cara-de-ia/SKILL.md) | Interface sem cara de template gerado por IA |
-| [depuracao-sistematica](skills/depuracao-sistematica/SKILL.md) | Achar a causa do bug antes de corrigir |
-| [testes-que-importam](skills/testes-que-importam/SKILL.md) | Testes que pegam bug de verdade |
+| [design-without-ai-look](skills/design-without-ai-look/SKILL.md) | Interface sem cara de template gerado por IA |
+| [systematic-debugging](skills/systematic-debugging/SKILL.md) | Achar a causa do bug antes de corrigir |
+| [tests-that-matter](skills/tests-that-matter/SKILL.md) | Testes que pegam bug de verdade |
 | [supabase-rls](skills/supabase-rls/SKILL.md) | Supabase com Row Level Security do jeito certo |
-| [sql-e-dados](skills/sql-e-dados/SKILL.md) | Modelagem, consulta e migração sem dor |
+| [sql-and-data](skills/sql-and-data/SKILL.md) | Modelagem, consulta e migração sem dor |
 | [deploy-vercel](skills/deploy-vercel/SKILL.md) | Deploy na Vercel sem armadilha |
 | [debug-windows](skills/debug-windows/SKILL.md) | PowerShell, encoding, PATH e os clássicos do Windows |
 
@@ -101,10 +101,10 @@ Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agen
 
 | Skill | Para quê |
 |---|---|
-| [contrato-de-integracao](skills/contrato-de-integracao/SKILL.md) | Conectar API ou webhook com contrato, cenários de falha e proteção contra efeitos duplicados |
-| [diagnosticar-ci](skills/diagnosticar-ci/SKILL.md) | Achar o primeiro erro causal no pipeline e verificar a correção no commit certo |
-| [release-sem-surpresa](skills/release-sem-surpresa/SKILL.md) | Planejar critérios de lançamento, observação e rollback |
-| [validar-fluxo-real](skills/validar-fluxo-real/SKILL.md) | Verificar o que a pessoa realmente faz e confirmar o resultado depois de recarregar ou reabrir |
+| [integration-contract](skills/integration-contract/SKILL.md) | Conectar API ou webhook com contrato, cenários de falha e proteção contra efeitos duplicados |
+| [diagnose-ci](skills/diagnose-ci/SKILL.md) | Achar o primeiro erro causal no pipeline e verificar a correção no commit certo |
+| [no-surprise-release](skills/no-surprise-release/SKILL.md) | Planejar critérios de lançamento, observação e rollback |
+| [validate-real-flow](skills/validate-real-flow/SKILL.md) | Verificar o que a pessoa realmente faz e confirmar o resultado depois de recarregar ou reabrir |
 
 As quatro são autônomas e usam o formato aberto [Agent Skills](https://agentskills.io/specification). Em outro agente compatível, instale só as pastas desejadas no local de skills que ele documenta. Veja os [cenários de avaliação](docs/avaliacao-skills-dev.md) para testar quando cada uma deve ou não entrar em ação.
 
@@ -112,18 +112,18 @@ As quatro são autônomas e usam o formato aberto [Agent Skills](https://agentsk
 
 | Skill | Para quê |
 |---|---|
-| [texto-humano](skills/texto-humano/SKILL.md) | Tirar a cara de IA do texto, mantendo a sua voz |
-| [pesquisa-na-internet](skills/pesquisa-na-internet/SKILL.md) | Pesquisa com fonte verificada e número exato |
+| [human-writing](skills/human-writing/SKILL.md) | Tirar a cara de IA do texto, mantendo a sua voz |
+| [web-research](skills/web-research/SKILL.md) | Pesquisa com fonte verificada e número exato |
 | [video-tiktok](skills/video-tiktok/SKILL.md) | Vídeo vertical com narração em português e legendas |
-| [commit-ptbr](skills/commit-ptbr/SKILL.md) | Commit e PR em português |
-| [readme-ptbr](skills/readme-ptbr/SKILL.md) | README que funciona e atrai contribuidor |
+| [commit-messages](skills/commit-messages/SKILL.md) | Commit e PR em português |
+| [readme-writing](skills/readme-writing/SKILL.md) | README que funciona e atrai contribuidor |
 
 ### Meta
 
 | Skill | Para quê |
 |---|---|
-| [criar-skill](skills/criar-skill/SKILL.md) | Criar skill nova no padrão oficial, com descrição que aciona certo |
-| [economia-de-contexto](skills/economia-de-contexto/SKILL.md) | Gastar menos contexto e token sem perder qualidade |
+| [create-skill](skills/create-skill/SKILL.md) | Criar skill nova no padrão oficial, com descrição que aciona certo |
+| [context-economy](skills/context-economy/SKILL.md) | Gastar menos contexto e token sem perder qualidade |
 
 ## Agents
 
@@ -152,7 +152,7 @@ O ciclo que o sistema incentiva: planejar, testar, implementar, revisar, verific
 
 ## Contribuir
 
-Este repo cresce com a comunidade. Se você resolveu um problema que outros brasileiros também têm, transforme em skill e mande um PR. A skill [criar-skill](skills/criar-skill/SKILL.md) guia o processo no padrão deste repo.
+Este repo cresce com a comunidade. Se você resolveu um problema que outros brasileiros também têm, transforme em skill e mande um PR. A skill [create-skill](skills/create-skill/SKILL.md) guia o processo no padrão deste repo.
 
 Passo a passo em [CONTRIBUTING.md](CONTRIBUTING.md). Issues marcadas como `good first issue` são o melhor ponto de partida.
 
