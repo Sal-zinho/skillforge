@@ -1,5 +1,5 @@
 ---
-name: copy-que-vende
+name: copy-that-sells
 description: Escreve copy de venda em português para página de produto, anúncio, loja e WhatsApp. Use quando o usuário pedir texto de venda, descrição de produto, anúncio, página de captura, mensagem para cliente ou melhorar conversão.
 license: MIT
 ---
