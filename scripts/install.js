@@ -83,7 +83,7 @@ function run(args) {
     const dest = path.join(destBase, folder, name);
     const keep = () => {
       kept++;
-      console.log(kept (already exists): " + dest);
+      console.log("kept (already exists): " + dest);
     };
 
     if (!overwrite && exists(dest)) {
@@ -113,7 +113,7 @@ function run(args) {
   for (const agent of agents) copyItem("agents", agent, "agent installed", false);
   for (const rule of rules) copyItem("rules", rule, "rule installed", false);
 
-  console.log(\nDestination: " + destBase);
+  console.log("\nDestination: " + destBase);
   console.log(installed + " installed, " + kept + " kept.");
   if (installed) console.log("Restart your agent to load.");
 }
