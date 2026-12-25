@@ -1,5 +1,5 @@
 ---
-name: readme-ptbr
+name: readme-writing
 description: Escreve e melhora README de projeto em português, com instalação testada, uso e caminho de contribuição. Use quando o usuário pedir README, documentação do repositório ou deixar o projeto apresentável no GitHub.
 license: MIT
 ---
