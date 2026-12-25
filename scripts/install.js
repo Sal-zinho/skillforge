@@ -6,19 +6,19 @@ const fs = require("fs");
 const os = require("os");
 const path = require("path");
 
-const raiz = path.join(__dirname, "..");
+const root = path.join(__dirname, "..");
 const flags = new Set([
   "--help", "--list", "--project", "--all", "--agents", "--rules", "--overwrite",
 ]);
 
-function listar(pasta, diretorios) {
-  return fs.readdirSync(path.join(raiz, pasta), { withFileTypes: true })
-    .filter((item) => diretorios ? item.isDirectory() : item.isFile() && item.name.endsWith(".md"))
+function listDir(folder, directories) {
+  return fs.readdirSync(path.join(root, folder), { withFileTypes: true })
+    .filter((item) => directories ? item.isDirectory() : item.isFile() && item.name.endsWith(".md"))
     .map((item) => item.name)
     .sort();
 }
 
-function ajuda() {
+function help() {
   console.log([
     "",
     "Usage: node scripts/install.js [skill ...] [options]",
@@ -31,96 +31,96 @@ function ajuda() {
   ].join("\n"));
 }
 
-function existe(destino) {
+function exists(dest) {
   try {
-    fs.lstatSync(destino);
+    fs.lstatSync(dest);
     return true;
-  } catch (erro) {
-    if (erro.code === "ENOENT") return false;
-    throw erro;
+  } catch (err) {
+    if (err.code === "ENOENT") return false;
+    throw err;
   }
 }
 
-function executar(args) {
-  const desconhecidas = args.filter((arg) => arg.startsWith("-") && !flags.has(arg));
-  if (desconhecidas.length) {
-    throw new Error("Unknown option: " + desconhecidas.join(", ") + ". Use --list.");
+function run(args) {
+  const unknown = args.filter((arg) => arg.startsWith("-") && !flags.has(arg));
+  if (unknown.length) {
+    throw new Error("Unknown option: " + unknown.join(", ") + ". Use --list.");
   }
 
-  const pedidos = [...new Set(args.filter((arg) => !arg.startsWith("-")))];
-  const tudo = args.includes("--all");
-  const comAgentes = args.includes("--agents");
-  const comRegras = args.includes("--rules");
-  const sobrescrever = args.includes("--overwrite");
+  const requested = [...new Set(args.filter((arg) => !arg.startsWith("-")))];
+  const all = args.includes("--all");
+  const withAgents = args.includes("--agents");
+  const withRules = args.includes("--rules");
+  const overwrite = args.includes("--overwrite");
 
   if (args.includes("--help")) {
-    ajuda();
+    help();
     return;
   }
 
-  if (args.includes("--list") || (!pedidos.length && !tudo && !comAgentes && !comRegras)) {
-    console.log(Available skills:\n  " + listar("skills", true).join("\n  "));
-    ajuda();
+  if (args.includes("--list") || (!requested.length && !all && !withAgents && !withRules)) {
+    console.log("Available skills:\n  " + listDir("skills", true).join("\n  "));
+    help();
     return;
   }
 
-  const skills = tudo || pedidos.length ? listar("skills", true) : [];
-  const invalidas = pedidos.filter((skill) => !skills.includes(skill));
-  if (invalidas.length) {
-    throw new Error("Skill not found: " + invalidas.join(", ") + ". Use --list.");
+  const skills = all || requested.length ? listDir("skills", true) : [];
+  const invalid = requested.filter((skill) => !skills.includes(skill));
+  if (invalid.length) {
+    throw new Error("Skill not found: " + invalid.join(", ") + ". Use --list.");
   }
 
-  const escolhidas = tudo ? skills : pedidos;
-  const agentes = comAgentes ? listar("agents", false) : [];
-  const regras = comRegras ? listar("rules", false) : [];
-  const destinoBase = path.join(args.includes("--project") ? process.cwd() : os.homedir(), ".claude");
+  const chosen = all ? skills : requested;
+  const agents = withAgents ? listDir("agents", false) : [];
+  const rules = withRules ? listDir("rules", false) : [];
+  const destBase = path.join(args.includes("--project") ? process.cwd() : os.homedir(), ".claude");
 
-  let instalados = 0;
-  let preservados = 0;
+  let installed = 0;
+  let kept = 0;
 
-  function copiar(pasta, nome, tipo, diretorio) {
-    const origem = path.join(raiz, pasta, nome);
-    const destino = path.join(destinoBase, pasta, nome);
-    const preservar = () => {
-      preservados++;
-      console.log(kept (already exists): " + destino);
+  function copyItem(folder, name, kind, isDir) {
+    const source = path.join(root, folder, name);
+    const dest = path.join(destBase, folder, name);
+    const keep = () => {
+      kept++;
+      console.log(kept (already exists): " + dest);
     };
 
-    if (!sobrescrever && existe(destino)) {
-      preservar();
+    if (!overwrite && exists(dest)) {
+      keep();
       return;
     }
 
-    fs.mkdirSync(path.dirname(destino), { recursive: true });
+    fs.mkdirSync(path.dirname(dest), { recursive: true });
     try {
-      if (diretorio) {
-        fs.cpSync(origem, destino, { recursive: true, force: sobrescrever, errorOnExist: !sobrescrever });
+      if (isDir) {
+        fs.cpSync(source, dest, { recursive: true, force: overwrite, errrOnExist: !overwrite });
       } else {
-        fs.copyFileSync(origem, destino, sobrescrever ? 0 : fs.constants.COPYFILE_EXCL);
+        fs.copyFileSync(source, dest, overwrite ? 0 : fs.constants.COPYFILE_EXCL);
       }
-    } catch (erro) {
-      if (!sobrescrever && (erro.code === "EEXIST" || erro.code === "ERR_FS_CP_EEXIST")) {
-        preservar();
+    } catch (err) {
+      if (!overwrite && (err.code === "EEXIST" || err.code === "ERR_FS_CP_EEXIST")) {
+        keep();
         return;
       }
-      throw erro;
+      throw err;
     }
-    instalados++;
-    console.log(tipo + ": " + destino);
+    installed++;
+    console.log(kind + ": " + dest);
   }
 
-  for (const skill of escolhidas) copiar("skills", skill, "skill installed", true);
-  for (const agente of agentes) copiar("agents", agente, "agent installed", false);
-  for (const regra of regras) copiar("rules", regra, "rule installed", false);
+  for (const skill of chosen) copyItem("skills", skill, "skill installed", true);
+  for (const agent of agents) copyItem("agents", agent, "agent installed", false);
+  for (const rule of rules) copyItem("rules", rule, "rule installed", false);
 
-  console.log(\nDestination: " + destinoBase);
-  console.log(instalados +  installed, " + preservados + " kept.");
-  if (instalados) console.log("Restart your agent to load.");
+  console.log(\nDestination: " + destBase);
+  console.log(installed + " installed, " + kept + " kept.");
+  if (installed) console.log("Restart your agent to load.");
 }
 
 try {
-  executar(process.argv.slice(2));
-} catch (erro) {
-  console.error(erro.message);
+  run(process.argv.slice(2));
+} catch (err) {
+  console.errr(err.message);
   process.exitCode = 1;
 }
