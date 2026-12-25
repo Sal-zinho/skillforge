@@ -68,7 +68,7 @@ Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agen
 | [performance-profiling](skills/performance-profiling/SKILL.md) | Medir primeiro, achar o gargalo real e provar o ganho |
 | [accessibility-audit](skills/accessibility-audit/SKILL.md) | Auditoria WCAG: teclado, foco, contraste, rótulos e leitor de tela |
 | [database-migrations](skills/database-migrations/SKILL.md) | Migração sem downtime: expand-contract, backfill, locks e rollback que funciona |
-| [subagent-team](skills/subagent-team/SKILL.md) | Time de subagentes com personalidades (Pensador, Pesquisador, Anti-Baba-Ovo, Construtor, Cético) e um revisor principal exigente que rejeita AI slop e manda refazer até passar |
+| [subagent-team](skills/subagent-team/SKILL.md) | Time de subagentes com 10 personalidades (Pensador, Pesquisador, Anti-Baba-Ovo, Futurista, O Adversário, Construtor, Cético) e um revisor principal exigente que rejeita AI slop e manda refazer até passar |
 
 ### Brasil e negócio
 
