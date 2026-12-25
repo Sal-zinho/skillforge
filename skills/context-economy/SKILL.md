@@ -1,5 +1,5 @@
 ---
-name: economia-de-contexto
+name: context-economy
 description: Trabalha gastando menos contexto e menos token sem perder qualidade, com respostas diretas e leitura de arquivo sob medida. Use quando o usuário pedir economia de token, resposta curta, sessão longa, contexto estourando ou trabalho em projeto grande.
 license: MIT
 ---
