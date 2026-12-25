@@ -1,5 +1,5 @@
 ---
-name: texto-humano
+name: human-writing
 description: Reescreve texto tirando a cara de IA, mantendo o sentido e a voz de quem escreveu. Use quando o usuário pedir para humanizar texto, deixar mais natural, tirar cara de ChatGPT, revisar mensagem, e-mail, post ou descrição de produto.
 license: MIT
 ---
