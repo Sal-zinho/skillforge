@@ -1,5 +1,5 @@
 ---
-name: contrato-de-integracao
+name: integration-contract
 description: Define e verifica o contrato de API, SDK, webhook ou callback de um serviço externo antes de integrar. Use quando o usuário pedir para conectar um provedor ou lidar com formato, assinatura, tempo limite, duplicidade ou eventos fora de ordem. Não serve para explicar uma API sem implementação.
 license: MIT
 ---
