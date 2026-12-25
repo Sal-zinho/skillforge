@@ -1,5 +1,5 @@
 ---
-name: release-sem-surpresa
+name: no-surprise-release
 description: Prepara uma release com critério de bloqueio, checagem em staging, observação após publicar e reversão realista. Use para “dá para lançar?”, “checklist de produção”, rollout, feature flag ou rollback de uma mudança com risco. Não publica nem muda configuração sem autorização.
 license: MIT
 ---
