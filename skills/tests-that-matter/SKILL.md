@@ -1,5 +1,5 @@
 ---
-name: testes-que-importam
+name: tests-that-matter
 description: Escreve testes automatizados que pegam bug de verdade, sem cobertura decorativa. Use quando o usuário pedir testes, TDD, cobertura, testar função ou API, ou depois de corrigir um bug que não pode voltar.
 license: MIT
 ---
