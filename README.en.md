@@ -1,4 +1,4 @@
-# Claude Code Skills BR
+# Skillforge
 
 The English documentation is now the primary version and lives in [README.md](README.md).
 

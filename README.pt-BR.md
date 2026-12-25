@@ -1,7 +1,7 @@
-# Claude Code Skills BR
+# Skillforge
 
 ```bash
-npx skills add Sal-zinho/claude-code-skills-br
+npx skills add Sal-zinho/skillforge
 ```
 
 Versão adicional em português. A versão principal, universal e em inglês, é o [README.md](README.md).
@@ -30,8 +30,8 @@ A diferença não é o modelo ficar mais esperto: é ele parar de improvisar ond
 ### Como plugin, tudo de uma vez
 
 ```
-/plugin marketplace add Sal-zinho/claude-code-skills-br
-/plugin install claude-code-skills-br@skills-br
+/plugin marketplace add Sal-zinho/skillforge
+/plugin install skillforge@skills-br
 ```
 
 Instala skills, agents e o hook de proteção contra comando destrutivo.
@@ -39,14 +39,14 @@ Instala skills, agents e o hook de proteção contra comando destrutivo.
 ### Pelo instalador de skills
 
 ```bash
-npx skills add Sal-zinho/claude-code-skills-br
+npx skills add Sal-zinho/skillforge
 ```
 
 ### Manual, só o que você quer
 
 ```bash
-git clone https://github.com/Sal-zinho/claude-code-skills-br.git
-cd claude-code-skills-br
+git clone https://github.com/Sal-zinho/skillforge.git
+cd skillforge
 node scripts/instalar.js --listar
 node scripts/instalar.js whatsapp-baileys-bot pix-checkout
 node scripts/instalar.js --agentes

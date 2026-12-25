@@ -1,7 +1,7 @@
-# Claude Code Skills BR
+# Skillforge
 
 ```bash
-npx skills add Sal-zinho/claude-code-skills-br
+npx skills add Sal-zinho/skillforge
 ```
 
 Universal, battle-tested skills for [Claude Code](https://claude.com/claude-code) and other coding agents: git safety, performance profiling, accessibility, database migrations, debugging, tests, agents, hooks, rules, project memory and configuration safety. English is the primary language of this project, and the universal skills work anywhere, in any stack.
@@ -28,8 +28,8 @@ The difference is not the model getting smarter: it is the model stopping improv
 ### As a plugin, everything at once
 
 ```
-/plugin marketplace add Sal-zinho/claude-code-skills-br
-/plugin install claude-code-skills-br@skills-br
+/plugin marketplace add Sal-zinho/skillforge
+/plugin install skillforge@skills-br
 ```
 
 Installs skills, agents and the destructive-command protection hook.
@@ -37,14 +37,14 @@ Installs skills, agents and the destructive-command protection hook.
 ### With the skills installer
 
 ```bash
-npx skills add Sal-zinho/claude-code-skills-br
+npx skills add Sal-zinho/skillforge
 ```
 
 ### Manual, only what you want
 
 ```bash
-git clone https://github.com/Sal-zinho/claude-code-skills-br.git
-cd claude-code-skills-br
+git clone https://github.com/Sal-zinho/skillforge.git
+cd skillforge
 node scripts/instalar.js --listar
 node scripts/instalar.js whatsapp-baileys-bot pix-checkout
 node scripts/instalar.js --agentes
