@@ -8,8 +8,8 @@ const path = require("path");
 
 const raiz = path.join(__dirname, "..");
 const flags = new Set([
-  "--ajuda", "--help", "--listar", "--projeto", "--tudo",
-  "--agentes", "--regras", "--sobrescrever",
+  "--ajuda", "--help", "--listar", "--list", "--projeto", "--project", "--tudo", "--all",
+  "--agentes", "--agents", "--regras", "--rules", "--sobrescrever", "--overwrite",
 ]);
 
 function listar(pasta, diretorios) {
@@ -23,7 +23,12 @@ function ajuda() {
   console.log([
     "",
     "Uso: node scripts/instalar.js [skill ...] [opções]",
-    "  --listar        lista as skills disponíveis sem instalar",
+    "  --list          list available skills without installing (alias: --listar)",
+    "  --all           select every skill (alias: --tudo)",
+    "  --agents        install the bundled agents (alias: --agentes)",
+    "  --rules         install the bundled rules (alias: --regras)",
+    "  --project       use ./.claude instead of ~/.claude (alias: --projeto)",
+    "  --overwrite     allow updating existing files (alias: --sobrescrever)",
     "  --tudo          seleciona todas as skills",
     "  --agentes       instala os agentes do pacote",
     "  --regras        instala as regras do pacote",
@@ -49,17 +54,17 @@ function executar(args) {
   }
 
   const pedidos = [...new Set(args.filter((arg) => !arg.startsWith("-")))];
-  const tudo = args.includes("--tudo");
-  const comAgentes = args.includes("--agentes");
-  const comRegras = args.includes("--regras");
-  const sobrescrever = args.includes("--sobrescrever");
+  const tudo = args.includes("--tudo") || args.includes("--all");
+  const comAgentes = args.includes("--agentes") || args.includes("--agents");
+  const comRegras = args.includes("--regras") || args.includes("--rules");
+  const sobrescrever = args.includes("--sobrescrever") || args.includes("--overwrite");
 
   if (args.includes("--ajuda") || args.includes("--help")) {
     ajuda();
     return;
   }
 
-  if (args.includes("--listar") || (!pedidos.length && !tudo && !comAgentes && !comRegras)) {
+  if (args.includes("--listar") || args.includes("--list") || (!pedidos.length && !tudo && !comAgentes && !comRegras)) {
     console.log("Skills disponíveis:\n  " + listar("skills", true).join("\n  "));
     ajuda();
     return;
@@ -74,7 +79,7 @@ function executar(args) {
   const escolhidas = tudo ? skills : pedidos;
   const agentes = comAgentes ? listar("agents", false) : [];
   const regras = comRegras ? listar("rules", false) : [];
-  const destinoBase = path.join(args.includes("--projeto") ? process.cwd() : os.homedir(), ".claude");
+  const destinoBase = path.join((args.includes("--projeto") || args.includes("--project")) ? process.cwd() : os.homedir(), ".claude");
 
   let instalados = 0;
   let preservados = 0;

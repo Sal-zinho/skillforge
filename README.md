@@ -51,16 +51,16 @@ npx skills add Sal-zinho/skillforge
 ```bash
 git clone https://github.com/Sal-zinho/skillforge.git
 cd skillforge
-node scripts/instalar.js --listar
+node scripts/instalar.js --list
 node scripts/instalar.js whatsapp-baileys-bot pix-checkout
-node scripts/instalar.js --agentes
-node scripts/instalar.js --regras
+node scripts/instalar.js --agents
+node scripts/instalar.js --rules
 node scripts/instalar.js --tudo --agentes --regras
 ```
 
-Picking a skill installs only that skill. `--tudo` selects every skill; add `--agentes` and `--regras` if you want those categories too. Both flags also work on their own.
+Picking a skill installs only that skill. `--all` selects every skill; add `--agents` and `--rules` if you want those categories too. Both flags also work on their own.
 
-Use `--projeto` to install into `./.claude` instead of `~/.claude`. Skills, agents and rules that already exist at the destination are skipped by default. Use `--sobrescrever` only when you want to update selected items. Then restart your agent (Muse, Claude Code, Codex, Cursor, Copilot or Gemini CLI) and just ask normally: the right skill triggers from its description.
+Use `--project` to install into `./.claude` instead of `~/.claude`. Skills, agents and rules that already exist at the destination are skipped by default. Use `--overwrite` only when you want to update selected items. Then restart your agent (Muse, Claude Code, Codex, Cursor, Copilot or Gemini CLI) and just ask normally: the right skill triggers from its description.
 
 The skills use the open [Agent Skills](https://agentskills.io/specification) format, so they are compatible with Muse, Claude Code, Codex, Cursor, Copilot and Gemini CLI: install the folders you want wherever that agent documents its skills directory.
 
@@ -71,7 +71,6 @@ The skills use the open [Agent Skills](https://agentskills.io/specification) for
 | Skill | What it does |
 |---|---|
 | [git-workflow-safety](skills/git-workflow-safety/SKILL.md) | Safe git for agents: never lose work, check before destructive commands, clean branches and history |
-| [testing](skills/testing/SKILL.md) | Behavior-focused tests at the right level: unit vs integration vs e2e, test doubles, flaky-test discipline, and legacy-codebase priorities. |
 | [performance-profiling](skills/performance-profiling/SKILL.md) | Measure first, profile the hot path, fix the real bottleneck and prove the gain |
 | [accessibility-audit](skills/accessibility-audit/SKILL.md) | WCAG audit that catches real barriers: keyboard, focus, contrast, labels and screen readers |
 | [database-migrations](skills/database-migrations/SKILL.md) | Zero-downtime migrations: expand-contract, backfills, locks and a rollback that actually works |
