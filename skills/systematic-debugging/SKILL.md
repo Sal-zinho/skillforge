@@ -1,5 +1,5 @@
 ---
-name: depuracao-sistematica
+name: systematic-debugging
 description: Depura bug de forma metódica, reproduzindo, isolando a causa e corrigindo sem quebrar o resto. Use quando algo não funciona, dá erro intermitente, funcionava e parou, ou o usuário colar stack trace e pedir ajuda para descobrir a causa.
 license: MIT
 ---
