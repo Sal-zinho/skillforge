@@ -1,5 +1,5 @@
 ---
-name: sql-e-dados
+name: sql-and-data
 description: Modela banco de dados, escreve e otimiza consultas SQL com segurança. Use quando o usuário pedir tabela, consulta, relatório, migração, índice, ou quando uma query estiver lenta ou retornando dado errado.
 license: MIT
 ---
