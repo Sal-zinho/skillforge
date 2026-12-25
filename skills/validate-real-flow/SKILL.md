@@ -1,5 +1,5 @@
 ---
-name: validar-fluxo-real
+name: validate-real-flow
 description: Valida uma entrega pela interface ou pelo ponto de entrada que a pessoa realmente usa. Use para provar que uma jornada web, mobile ou CLI funciona de ponta a ponta, que o efeito persistiu ou que uma revisão visual está pronta. Não se destina a escrever testes unitários isolados.
 license: MIT
 ---
