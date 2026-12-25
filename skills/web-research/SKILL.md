@@ -1,5 +1,5 @@
 ---
-name: pesquisa-na-internet
+name: web-research
 description: Pesquisa um tema na internet com fontes verificadas e resposta com números exatos. Use quando o usuário pedir para pesquisar, comparar preço ou plano, confirmar se algo existe, conferir notícia, ou quando a resposta depende de informação atual.
 license: MIT
 ---
