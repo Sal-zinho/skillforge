@@ -1,43 +1,43 @@
 ---
 name: context-economy
-description: Trabalha gastando menos contexto e menos token sem perder qualidade, com respostas diretas e leitura de arquivo sob medida. Use quando o usuário pedir economia de token, resposta curta, sessão longa, contexto estourando ou trabalho em projeto grande.
+description: Works while spending less context and fewer tokens without losing quality, with direct answers and right-sized file reading. Use when the user asks for token savings, a short answer, a long session, context overflowing, or work on a large project.
 license: MIT
 ---
 
-# Economia de contexto
+# Context economy
 
-Contexto é orçamento. Gastar bem significa ler o necessário, responder o necessário e guardar o resto fora da conversa.
+Context is a budget. Spending it well means reading what is needed, answering what is needed, and keeping the rest outside the conversation.
 
-## Resposta
+## Answers
 
-- Comece pela resposta ou pelo resultado. Contexto e explicação vêm depois, só se ajudarem a decidir.
-- Corte abertura vazia, repetição do pedido e resumo do que acabou de ser dito.
-- Lista quando é lista, frase quando é frase. Formatação pesada para conteúdo simples gasta token e paciência.
-- Código mostrado é o trecho que muda, não o arquivo inteiro de volta.
+- Start with the answer or the result. Context and explanation come after, only if they help decide.
+- Cut empty openings, repetition of the request, and summaries of what was just said.
+- A list when it is a list, a sentence when it is a sentence. Heavy formatting for simple content wastes tokens and patience.
+- Code shown is the part that changes, not the whole file back again.
 
-## Leitura de projeto
+## Reading a project
 
-- Procure antes de ler: busca por nome, símbolo ou texto encontra o arquivo certo sem abrir dez errados.
-- Leia o trecho relevante, não o arquivo de mil linhas inteiro quando a resposta está em trinta.
-- Arquivo gerado, dependência e build não se lê: `node_modules`, `dist`, lockfile e minificado ficam fora, salvo investigação específica neles.
-- Saída de comando longa vai filtrada: conte, resuma, mostre só o erro. Log inteiro colado no contexto é o desperdício mais comum.
+- Search before reading: searching by name, symbol, or text finds the right file without opening ten wrong ones.
+- Read the relevant section, not the whole thousand-line file when the answer is in thirty lines.
+- Generated files, dependencies, and builds are not read: `node_modules`, `dist`, lockfiles, and minified files stay out, except for specific investigation into them.
+- Long command output goes in filtered: count it, summarize it, show only the error. A whole log pasted into context is the most common waste.
 
-## Sessão longa
+## Long sessions
 
-- Decisão importante vai para arquivo do projeto, não fica só na conversa. Conversa compacta e esquece; arquivo fica.
-- Tarefa nova e unrelated pede sessão nova. Carregar o histórico de três assuntos para o quarto assunto custa e confunde.
-- Antes de compactar ou encerrar, deixe um resumo curto do estado: o que foi feito, o que falta, onde está cada coisa.
-- Skill boa é economia estrutural: instrução especializada só entra no contexto quando a tarefa pede, em vez de morar no prompt o tempo todo.
+- An important decision goes into a project file, not only into the conversation. Conversations get compacted and forget; files stay.
+- A new, unrelated task calls for a new session. Carrying the history of three topics into the fourth costs and confuses.
+- Before compacting or wrapping up, leave a short summary of the state: what was done, what is missing, where everything is.
+- A good skill is structural economy: specialized instructions only enter the context when the task asks for them, instead of living in the prompt all the time.
 
-## O que não economizar
+## What not to economize on
 
-- Verificação. Pular teste e conferência para economizar token sai caro quando o erro aparece em produção.
-- Precisão em número, nome e caminho. Resposta curta e errada é a mais cara de todas.
-- Pergunta que evita retrabalho. Uma pergunta certa economiza uma hora de caminho errado.
+- Verification. Skipping tests and checks to save tokens gets expensive when the error shows up in production.
+- Precision in numbers, names, and paths. A short, wrong answer is the most expensive of all.
+- A question that avoids rework. One right question saves an hour down the wrong path.
 
-## Checklist final
+## Final checklist
 
-- [ ] Resposta direta, sem abertura vazia nem repetição
-- [ ] Só arquivo e trecho necessários foram lidos
-- [ ] Decisão importante registrada em arquivo
-- [ ] Verificação não foi cortada em nome de economia
+- [ ] Direct answer, no empty opening or repetition
+- [ ] Only the necessary files and sections were read
+- [ ] Important decisions recorded in a file
+- [ ] Verification was not cut in the name of economy

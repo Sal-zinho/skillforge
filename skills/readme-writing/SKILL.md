@@ -1,40 +1,40 @@
 ---
 name: readme-writing
-description: Escreve e melhora README de projeto em português, com instalação testada, uso e caminho de contribuição. Use quando o usuário pedir README, documentação do repositório ou deixar o projeto apresentável no GitHub.
+description: Write and improve a project README in English, with tested installation, usage, and a contribution path. Use when the user asks for a README, repository documentation, or making the project presentable on GitHub.
 license: MIT
 ---
 
-# README em português que funciona
+# An English README that works
 
-README é a vitrine e o manual rápido do projeto. Quem chega precisa entender em 30 segundos o que é, e conseguir rodar em 5 minutos.
+The README is the project's storefront and quick manual. A newcomer needs to understand what it is in 30 seconds, and be able to run it in 5 minutes.
 
-## Estrutura
+## Structure
 
-1. **Nome e uma frase.** O que o projeto faz, para quem, sem jargão desnecessário.
-2. **Imagem ou GIF** mostrando o resultado, se o projeto tem interface. Uma imagem boa vale mais que três parágrafos.
-3. **Instalação** com comandos copiáveis, testados do zero. Inclua pré-requisitos com versão mínima.
-4. **Uso** com o exemplo mais comum primeiro, o caminho feliz completo.
-5. **Configuração**, variáveis de ambiente em tabela: nome, para quê, exemplo sem segredo real.
-6. **Como contribuir**, link para o CONTRIBUTING e o que é uma boa primeira contribuição.
-7. **Licença**, nome e link para o arquivo.
+1. **Name and one sentence.** What the project does, for whom, without unnecessary jargon.
+2. **Image or GIF** showing the result, if the project has an interface. One good image is worth more than three paragraphs.
+3. **Installation** with copyable commands, tested from scratch. Include prerequisites with minimum versions.
+4. **Usage** with the most common example first, the complete happy path.
+5. **Configuration**, environment variables in a table: name, what it's for, example without a real secret.
+6. **How to contribute**, a link to CONTRIBUTING and what makes a good first contribution.
+7. **License**, name and link to the file.
 
-## Regras
+## Rules
 
-- Comando do README precisa funcionar copiado e colado. Teste seguindo o próprio README numa pasta limpa antes de publicar.
-- Nada de promessa que o projeto não cumpre. Funcionalidade planejada vai numa seção "roadmap" marcada como plano, não como recurso.
-- Badge só se disser algo real: build, versão, licença. Parede de badge decorativo polui e envelhece mal.
-- Português claro, frases curtas. Termo técnico consagrado fica em inglês quando é assim que todo mundo fala: deploy, commit, branch, pull request.
-- Link interno conferido. README com link quebrado passa impressão de projeto abandonado.
+- A README command has to work copy-pasted. Test it by following your own README in a clean folder before publishing.
+- No promises the project doesn't keep. A planned feature goes in a "roadmap" section marked as a plan, not as a feature.
+- Badges only if they say something real: build, version, license. A wall of decorative badges is clutter and ages badly.
+- Clear English, short sentences. Established technical terms stay as everyone says them: deploy, commit, branch, pull request.
+- Check internal links. A README with a broken link makes the project look abandoned.
 
-## Para atrair contribuidores
+## To attract contributors
 
-- Deixe explícito que contribuição é bem-vinda e onde começar: issues marcadas como `good first issue`, template de PR e guia curto.
-- Mostre o estado do projeto com honestidade: o que funciona, o que está em construção, o que não será feito.
-- Responda issue e PR com rapidez nos primeiros meses. Repo que responde atrai gente; repo silencioso espanta, mesmo sendo bom.
+- Make it explicit that contributions are welcome and where to start: issues labeled `good first issue`, a PR template, and a short guide.
+- Show the project's state honestly: what works, what's under construction, what won't be done.
+- Respond to issues and PRs quickly in the first few months. A repo that responds attracts people; a silent one scares them off, even if it's good.
 
-## Checklist final
+## Final checklist
 
-- [ ] Instalação testada do zero seguindo o próprio texto
-- [ ] Exemplo de uso completo e funcionando
-- [ ] Links conferidos, licença presente
-- [ ] Caminho de contribuição visível
+- [ ] Installation tested from scratch following the text itself
+- [ ] Complete, working usage example
+- [ ] Links checked, license present
+- [ ] Contribution path visible

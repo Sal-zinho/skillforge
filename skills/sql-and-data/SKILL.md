@@ -1,45 +1,45 @@
 ---
 name: sql-and-data
-description: Modela banco de dados, escreve e otimiza consultas SQL com segurança. Use quando o usuário pedir tabela, consulta, relatório, migração, índice, ou quando uma query estiver lenta ou retornando dado errado.
+description: Model databases and write and optimize SQL queries safely. Use when the user asks for a table, query, report, migration, or index, or when a query is slow or returning wrong data.
 license: MIT
 ---
 
-# SQL e dados sem dor
+# SQL and data without the pain
 
-Modelagem que não vira remendo, consulta que retorna o número certo e migração que não derruba produção.
+Modeling that doesn't turn into patchwork, queries that return the right number, and migrations that don't take production down.
 
-## Modelagem
+## Modeling
 
-- Uma tabela por entidade, uma linha por fato. Repetir dado em várias tabelas sem motivo cria divergência; normalizar até doer cria consulta impossível. O equilíbrio é: dado que muda junto mora junto.
-- Chave primária sempre, chave estrangeira de verdade com restrição no banco, não só na aplicação. Banco que aceita qualquer coisa guarda qualquer coisa.
-- Dinheiro em centavos inteiros ou tipo decimal exato, nunca ponto flutuante. Data e hora com fuso, sempre, e guarde em UTC.
-- Coluna de dono e de criação em tabela de usuário desde o primeiro dia. Adicionar depois, com dado dentro, é migração dolorosa.
-- Status como conjunto fechado de valores conferido no banco, não texto livre que cada tela escreve de um jeito.
+- One table per entity, one row per fact. Repeating data across several tables for no reason creates divergence; normalizing until it hurts creates impossible queries. The balance is: data that changes together lives together.
+- Always a primary key, a real foreign key with a constraint in the database, not just in the application. A database that accepts anything stores anything.
+- Money in integer cents or an exact decimal type, never floating point. Date and time with a time zone, always, and store in UTC.
+- Owner and creation columns on user tables from day one. Adding them later, with data already in there, is a painful migration.
+- Status as a closed set of values checked in the database, not free text that every screen writes differently.
 
-## Consulta certa
+## The right query
 
-1. Antes de escrever, diga em uma frase o que cada linha do resultado representa. Consulta que duplica linha em join quase sempre errou essa frase.
-2. `COUNT` com join conta linha juntada, não entidade. Para contar entidade, conte distinto ou agregue antes de juntar.
-3. Filtro em coluna com função aplicada pode impedir uso de índice. Compare a coluna crua com o valor tratado, não o contrário.
-4. Relatório financeiro confere com uma soma conhecida. Número que ninguém confere está errado em silêncio.
-5. `SELECT *` em código de produção traz coluna nova sem avisar e pesa sem necessidade. Liste as colunas.
+1. Before writing, say in one sentence what each row of the result represents. A query that duplicates rows in a join almost always got that sentence wrong.
+2. `COUNT` with a join counts joined rows, not entities. To count entities, count distinct or aggregate before joining.
+3. Filtering on a column with a function applied can prevent index use. Compare the raw column to the processed value, not the other way around.
+4. A financial report checks out against a known sum. A number nobody checks is wrong in silence.
+5. `SELECT *` in production code brings in new columns without warning and weighs more than necessary. List the columns.
 
-## Desempenho
+## Performance
 
-- Meça com `EXPLAIN ANALYZE` antes de criar índice. Índice certo nasce do plano de execução, não de achismo.
-- Índice em coluna de filtro e junção frequente. Índice demais deixa escrita lenta e ocupa disco.
-- Consulta lenta em tabela grande geralmente é varredura completa, join sem índice ou dado demais voltando para a aplicação. Paginação de verdade, não `LIMIT` depois de buscar tudo.
+- Measure with `EXPLAIN ANALYZE` before creating an index. The right index comes from the execution plan, not from guesswork.
+- Index columns used frequently for filtering and joining. Too many indexes make writes slow and take up disk.
+- A slow query on a large table is usually a full scan, a join without an index, or too much data coming back to the application. Real pagination, not `LIMIT` after fetching everything.
 
-## Migração segura
+## Safe migration
 
-- Migração roda em transação quando o banco permite, e tem caminho de volta pensado antes.
-- Adicionar coluna com padrão, preencher, depois apertar a regra. Apertar regra em tabela cheia sem preparar quebra a aplicação no ar.
-- Nunca apague coluna ou tabela em produção sem confirmar que nada lê aquilo e sem backup conferido. Apagar dado do usuário exige confirmação explícita dele.
-- SQL de produção é lido duas vezes antes de rodar uma. Confira o `WHERE` do `UPDATE` e do `DELETE` como se fosse a última linha de defesa, porque é.
+- A migration runs in a transaction when the database allows it, and has a way back thought through beforehand.
+- Add the column with a default, backfill, then tighten the rule. Tightening a rule on a full table without preparing breaks the live application.
+- Never drop a column or table in production without confirming nothing reads it and without a verified backup. Deleting user data requires their explicit confirmation.
+- Production SQL is read twice before it runs once. Check the `WHERE` on `UPDATE` and `DELETE` as if it were the last line of defense, because it is.
 
-## Checklist final
+## Final checklist
 
-- [ ] Cada linha do resultado tem significado claro
-- [ ] Totais conferidos contra uma soma conhecida
-- [ ] Plano de execução olhado nas consultas pesadas
-- [ ] Migração com volta pensada e backup conferido
+- [ ] Each row of the result has a clear meaning
+- [ ] Totals checked against a known sum
+- [ ] Execution plan reviewed on the heavy queries
+- [ ] Migration with a way back thought through and a verified backup

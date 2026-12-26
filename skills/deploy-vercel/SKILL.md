@@ -1,37 +1,37 @@
 ---
 name: deploy-vercel
-description: Publica site ou app na Vercel e resolve problema de deploy, variável de ambiente, domínio, função serverless e cron. Use quando o usuário pedir deploy, site fora do ar ou erro depois de publicar.
+description: Publishes a site or app on Vercel and fixes problems with deploys, environment variables, domains, serverless functions, and cron. Use when the user asks for a deploy, a site is down, or there is an error after publishing.
 license: MIT
 ---
 
-# Deploy na Vercel sem armadilha
+# Deploying to Vercel without traps
 
-Site no ar, variáveis certas no ambiente certo, e verificação clicando no site de verdade, não só olhando o status do deploy.
+Site live, the right variables in the right environment, and verification by clicking through the real site, not just looking at the deploy status.
 
-## Passo a passo
+## Step by step
 
-1. Antes de publicar, rode o build local. Erro de build na Vercel com log cortado custa mais tempo que o mesmo erro no seu terminal.
-2. Variáveis de ambiente: cadastre no painel ou CLI, separando produção e preview quando os valores diferem. Depois de criar ou mudar variável, faça redeploy: variável nova não entra em deploy antigo.
-3. Segredo só em variável de servidor. Variável com prefixo público (como `NEXT_PUBLIC_` ou `VITE_`) vai para o navegador de todo visitante. Chave de API, token e `service_role` nunca levam esse prefixo.
-4. Domínio próprio: aponte o DNS como o painel pede, espere propagar e confira o certificado. Domínio congelado ou expirado no registro derruba o site inteiro sem erro nenhum no código; confira o registro antes de depurar a aplicação.
-5. Depois do deploy, abra o site publicado e clique no fluxo principal: página inicial, uma página interna, um formulário ou checkout. Deploy verde com rota quebrada é comum quando o roteamento muda.
+1. Before publishing, run the build locally. A build error on Vercel with a truncated log costs more time than the same error in your terminal.
+2. Environment variables: register them in the dashboard or CLI, separating production and preview when the values differ. After creating or changing a variable, redeploy: a new variable does not enter an old deploy.
+3. Secrets only in server variables. A variable with a public prefix (such as `NEXT_PUBLIC_` or `VITE_`) goes to every visitor's browser. API keys, tokens, and `service_role` never get that prefix.
+4. Custom domain: point the DNS as the dashboard asks, wait for propagation, and check the certificate. A domain frozen or expired at the registrar takes the whole site down with no error in the code at all; check the registration before debugging the application.
+5. After the deploy, open the published site and click through the main flow: home page, an inner page, a form or checkout. A green deploy with a broken route is common when routing changes.
 
-## Limites do plano Hobby que pegam de surpresa
+## Hobby plan limits that catch you by surprise
 
-- Cron no Hobby roda no máximo uma vez por dia. Precisa de checagem a cada minutos? Use um agendador externo chamando sua rota, ou outro serviço.
-- Funções serverless têm limite de duração e de tamanho de resposta. Processo longo não mora em função; quebre em etapas ou mova para um worker.
-- Número de funções por projeto é limitado. Um roteador único com parâmetro de rota (`/api/app?r=acao`) economiza função quando o projeto cresce.
-- Proteção de deployment pode deixar o site pedindo login para visitante. Se o site é público, confira essa configuração depois de criar o projeto.
+- Cron on Hobby runs at most once a day. Need a check every few minutes? Use an external scheduler calling your route, or another service.
+- Serverless functions have duration and response size limits. A long process does not belong in a function; break it into steps or move it to a worker.
+- The number of functions per project is limited. A single router with a route parameter (`/api/app?r=action`) saves functions as the project grows.
+- Deployment protection can leave the site asking visitors to log in. If the site is public, check that setting after creating the project.
 
-## Armadilhas
+## Pitfalls
 
-- **"Funciona local, quebra publicado."** Quase sempre é variável faltando, variável só em preview, ou arquivo que não foi para o git. Compare os ambientes antes de mexer no código.
-- **Cache servindo versão antiga.** Depois de publicar correção, teste com recarregamento forçado e, se possível, em aba anônima ou outro aparelho. Usuário relatando bug já corrigido costuma ser cache.
-- **Log é a fonte da verdade.** Função falhando em produção: abra o log da função no painel e leia o erro real antes de chutar causa.
+- **"Works locally, breaks published."** It is almost always a missing variable, a variable only in preview, or a file that did not make it into git. Compare the environments before touching the code.
+- **Cache serving an old version.** After publishing a fix, test with a hard reload and, if possible, in a private tab or on another device. A user reporting an already-fixed bug is usually cache.
+- **The log is the source of truth.** A function failing in production: open the function's log in the dashboard and read the real error before guessing at the cause.
 
-## Checklist final
+## Final checklist
 
-- [ ] Build local passa e deploy concluiu
-- [ ] Variáveis conferidas em produção, sem segredo com prefixo público
-- [ ] Site aberto e fluxo principal clicado depois do deploy
-- [ ] Domínio e certificado válidos, se houver domínio próprio
+- [ ] Local build passes and the deploy completed
+- [ ] Variables checked in production, with no secret carrying a public prefix
+- [ ] Site opened and main flow clicked through after the deploy
+- [ ] Domain and certificate valid, if there is a custom domain

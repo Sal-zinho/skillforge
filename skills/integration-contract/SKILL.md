@@ -1,28 +1,28 @@
 ---
 name: integration-contract
-description: Define e verifica o contrato de API, SDK, webhook ou callback de um serviço externo antes de integrar. Use quando o usuário pedir para conectar um provedor ou lidar com formato, assinatura, tempo limite, duplicidade ou eventos fora de ordem. Não serve para explicar uma API sem implementação.
+description: Define and verify the API, SDK, webhook, or callback contract of an external service before integrating it. Use when the user asks to connect a provider or deal with format, signature, timeout, duplication, or out-of-order events. Not for explaining an API without an implementation.
 license: MIT
 ---
 
-# Contrato de integração
+# Integration contract
 
-## Feche o contrato antes da implementação
+## Nail down the contract before implementing
 
-1. Localize a integração já existente, a versão do SDK no manifesto/lockfile e a documentação oficial dessa versão. Identifique quem chama quem e como as credenciais são fornecidas, sem ler ou copiar os valores.
-2. Anote uma tabela curta: **operação | entrada e unidade | saída e condição de sucesso | erro recuperável | efeito permitido**. Inclua autenticação, ambiente de teste, formato de data/moeda e versão de evento quando relevantes. Não invente campo, status ou garantia.
-3. Separe a tradução do provedor da regra de negócio. Valide dados na fronteira e só então converta para o modelo do projeto. Use valores fixos e anonimizados de exemplo; não copie payload real com dados privados para fixtures.
+1. Locate the existing integration, the SDK version in the manifest/lockfile, and the official documentation for that version. Identify who calls whom and how credentials are provided, without reading or copying their values.
+2. Write down a short table: **operation | input and unit | output and success condition | recoverable error | permitted effect**. Include authentication, test environment, date/currency format, and event version where relevant. Don't invent fields, statuses, or guarantees.
+3. Keep provider translation separate from business rules. Validate data at the boundary, and only then convert it to the project's model. Use fixed, anonymized example values; don't copy a real payload with private data into fixtures.
 
-## Trate repetição como cenário normal
+## Treat repetition as a normal scenario
 
-- **Webhook:** valide a assinatura pelo mecanismo oficial sobre a forma de corpo que o provedor exige, antes de confiar no payload. Para efeitos que não podem repetir, use um identificador estável persistente e garanta unicidade no armazenamento. Faça a marcação e o efeito juntos em transação quando couber; para efeitos assíncronos, confirme recebimento depois de persistir de forma durável. Não prometa entrega exatamente uma vez.
-- **Ordem:** se o provedor puder entregar fora de ordem, impeça regressão de estado ou consulte a fonte de verdade conforme o contrato. Distinguir ID de evento de ID do recurso evita confundir notificações diferentes sobre o mesmo objeto.
-- **API de saída:** configure tempo limite. Só repita erros transitórios quando a operação for segura para repetir ou houver chave de idempotência suportada pelo provedor. Respeite o sinal de espera do serviço e limite tentativas. Não repita uma cobrança após timeout só porque não recebeu resposta.
-- **Diagnóstico:** registre identificador de correlação, operação, latência e categoria do erro. Não inclua credenciais, assinatura, corpo sensível ou dados pessoais desnecessários.
+- **Webhook:** validate the signature using the official mechanism over the body format the provider requires, before trusting the payload. For effects that must not repeat, use a stable, persistent identifier and enforce uniqueness in storage. Mark and apply the effect together in a transaction where appropriate; for asynchronous effects, acknowledge receipt only after persisting durably. Don't promise exactly-once delivery.
+- **Ordering:** if the provider can deliver out of order, prevent state regression or consult the source of truth as the contract dictates. Distinguishing the event ID from the resource ID avoids confusing different notifications about the same object.
+- **Outbound API:** set a timeout. Only retry transient errors when the operation is safe to repeat or the provider supports an idempotency key. Respect the service's backoff signal and cap the number of attempts. Don't repeat a charge after a timeout just because you got no response.
+- **Diagnostics:** log the correlation identifier, operation, latency, and error category. Don't include credentials, signatures, sensitive bodies, or unnecessary personal data.
 
-## Prova mínima antes de chamar de pronto
+## Minimum proof before calling it done
 
-Teste sucesso, autenticação inválida ou assinatura rejeitada, timeout, duplicidade e evento antigo quando aplicável. Valide no sandbox oficial se disponível; diferencie fixture local de chamada real. Entregue o contrato, os resultados por caso e o que depende de credencial ou autorização.
+Test success, invalid authentication or rejected signature, timeout, duplication, and a stale event where applicable. Validate in the official sandbox if one is available; distinguish a local fixture from a real call. Hand over the contract, the results per case, and what depends on a credential or authorization.
 
-**Exemplo:** um provedor confirma o mesmo evento duas vezes. O sistema responde conforme o contrato nas duas tentativas, mas persiste apenas uma transição e agenda uma única entrega.
+**Example:** a provider confirms the same event twice. The system responds according to the contract on both attempts, but persists only one transition and schedules a single delivery.
 
-Fontes (exemplos de um provedor, não regras universais): [Stripe: webhooks](https://docs.stripe.com/webhooks) e [Stripe: requisições idempotentes](https://docs.stripe.com/api/idempotent_requests).
+Sources (examples from one provider, not universal rules): [Stripe: webhooks](https://docs.stripe.com/webhooks) and [Stripe: idempotent requests](https://docs.stripe.com/api/idempotent_requests).

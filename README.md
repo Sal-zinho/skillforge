@@ -133,9 +133,9 @@ Illustrative bonus example: with `pix-checkout`, a Pix payload follows the EMV/B
 
 | Agent | What it does |
 |---|---|
-| [planejador](agents/planejador.md) | Executable plan before a big task |
-| [revisor-de-codigo](agents/revisor-de-codigo.md) | Review focused on real bugs |
-| [revisor-de-seguranca](agents/revisor-de-seguranca.md) | Secret leaks, auth and RLS before publishing |
+| [planner](agents/planner.md) | Executable plan before a big task |
+| [code-reviewer](agents/code-reviewer.md) | Review focused on real bugs |
+| [security-reviewer](agents/security-reviewer.md) | Secret leaks, auth and RLS before publishing |
 
 ## System
 

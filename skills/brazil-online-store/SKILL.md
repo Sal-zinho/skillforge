@@ -1,39 +1,39 @@
 ---
 name: brazil-online-store
-description: Monta e corrige loja virtual brasileira, principalmente de produto digital, com catálogo, checkout, pedido no servidor e entrega registrada. Use quando o usuário pedir loja online, catálogo, checkout, entrega automática, painel de pedidos ou produto que não abre.
+description: Builds and fixes a Brazilian online store, mainly for digital products, with a catalog, checkout, server-side orders, and recorded delivery. Use when the user asks for an online store, catalog, checkout, automatic delivery, an orders panel, or a product that will not open.
 license: MIT
 ---
 
-# Loja virtual brasileira
+# Brazilian online store
 
-Loja que vende de verdade: catálogo claro, checkout sem fricção, pedido registrado no servidor e entrega que não depende da memória de ninguém.
+A store that actually sells: a clear catalog, frictionless checkout, orders recorded on the server, and delivery that does not depend on anyone's memory.
 
-## Antes de começar
+## Before you start
 
-- Defina o que é vendido com nome exato. Produto digital tem nome que promete: recarga é recarga, conta pronta é conta pronta, acesso é acesso. Nome que mistura as coisas gera comprador decepcionado e reembolso.
-- Defina a entrega: automática, manual ou mista, e o prazo de cada uma, escrito na página do produto antes da compra.
-- Preço final na tela, sem surpresa no checkout. Se tem taxa, aparece antes.
+- Define what is being sold with an exact name. A digital product's name makes a promise: a top-up is a top-up, a ready-made account is a ready-made account, access is access. A name that mixes things up creates disappointed buyers and refunds.
+- Define delivery: automatic, manual, or mixed, and the timeframe for each, written on the product page before purchase.
+- Final price on screen, no surprises at checkout. If there is a fee, it shows up beforehand.
 
-## Passo a passo
+## Step by step
 
-1. Catálogo com busca e categorias que fazem sentido para o comprador, não para o fornecedor. Cada produto com imagem própria, preço, o que exatamente entrega e prazo.
-2. Página ou painel do produto que abre sempre. Teste clicando em produto de verdade, no celular e no desktop, depois de cada deploy. Loja no ar com produto dando erro é loja fechada com a vitrine acesa.
-3. Checkout curto: identificação mínima, pagamento (Pix é o padrão no Brasil), confirmação clara do que acontece depois do pagamento e em quanto tempo.
-4. Pedido gravado no servidor no momento da compra, ligado ao usuário logado. Pedido que só existe no navegador do cliente não existe para o suporte, não existe na troca de aparelho e não existe na disputa.
-5. Painel do cliente com os pedidos dele e o estado de cada um. Painel admin separado, protegido de verdade no servidor, não só escondido na interface.
-6. Entrega registrada: o que foi entregue, quando, e o canal. Chave, acesso ou arquivo entregue sem registro vira discussão sem prova.
-7. Suporte visível na loja, com canal que alguém realmente responde e horário honesto.
+1. Catalog with search and categories that make sense to the buyer, not the supplier. Each product with its own image, price, exactly what it delivers, and timeframe.
+2. A product page or panel that always opens. Test by clicking a real product, on mobile and desktop, after every deploy. A store that is up with a product erroring out is a closed store with the window display lit.
+3. Short checkout: minimal identification, payment (Pix is the standard in Brazil), and a clear confirmation of what happens after payment and how long it takes.
+4. Order saved on the server at the moment of purchase, linked to the logged-in user. An order that only exists in the customer's browser does not exist for support, does not exist when they switch devices, and does not exist in a dispute.
+5. Customer panel with their orders and the status of each one. A separate admin panel, genuinely protected on the server, not just hidden in the interface.
+6. Recorded delivery: what was delivered, when, and through which channel. A key, access, or file delivered without a record becomes an argument with no proof.
+7. Visible support in the store, with a channel someone actually answers and honest hours.
 
-## Armadilhas
+## Pitfalls
 
-- **Preço de revendedor na vitrine.** Se compra de fornecedor para revender, o preço da loja é o seu preço de venda, com margem conferida produto a produto. Margem zero ou negativa escondida no catálogo só aparece quando vende.
-- **Automatizar compra sem trava.** Integração que compra do fornecedor automaticamente precisa de trava de margem e de saldo conferido antes. Sem trava, um preço errado no fornecedor vira prejuízo em escala.
-- **Deploy que quebra a loja em silêncio.** Depois de publicar, clique no fluxo inteiro: abrir produto, ir ao checkout, simular pedido. Status de deploy verde não prova loja funcionando.
-- **Imagem de produto cortada ou genérica.** Imagem com a marca oficial do serviço e o texto da oferta, na proporção que a grade usa. Thumbnail cortando o nome do produto mata a confiança.
+- **Reseller price on the storefront.** If you buy from a supplier to resell, the store price is your selling price, with the margin checked product by product. A zero or negative margin hidden in the catalog only shows up when it sells.
+- **Automating purchases without a guardrail.** An integration that buys from the supplier automatically needs a margin guardrail and a balance checked beforehand. Without a guardrail, a wrong price at the supplier becomes a loss at scale.
+- **A deploy that silently breaks the store.** After publishing, click through the whole flow: open a product, go to checkout, simulate an order. A green deploy status does not prove the store works.
+- **Cropped or generic product image.** An image with the service's official branding and the offer text, in the aspect ratio the grid uses. A thumbnail cropping the product name kills trust.
 
-## Checklist final
+## Final checklist
 
-- [ ] Produto abre, checkout completa e pedido aparece no servidor
-- [ ] Preço e prazo de entrega claros antes do pagamento
-- [ ] Margem conferida em todos os produtos
-- [ ] Fluxo testado no celular depois do deploy
+- [ ] Product opens, checkout completes, and the order appears on the server
+- [ ] Price and delivery timeframe clear before payment
+- [ ] Margin checked on every product
+- [ ] Flow tested on mobile after the deploy

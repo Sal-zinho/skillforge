@@ -1,53 +1,53 @@
 ---
 name: commit-messages
-description: Escreve mensagem de commit e descrição de pull request em português, no padrão Conventional Commits. Use quando o usuário pedir commit, mensagem de commit, descrição de PR ou resumir mudanças para o Git.
+description: Writes commit messages and pull request descriptions in English, following the Conventional Commits standard. Use when the user asks for a commit, a commit message, a PR description, or to summarize changes for Git.
 license: MIT
 ---
 
-# Commit e PR em português
+# Commits and PRs in English
 
-Histórico do Git que outra pessoa entende daqui a seis meses, em português claro e padrão consistente.
+A Git history that someone else understands six months from now, in clear English and a consistent standard.
 
-## Formato
+## Format
 
-Conventional Commits com o tipo em inglês, como o padrão pede, e a descrição em português:
-
-```
-tipo(escopo): descrição curta no imperativo
-
-Corpo opcional explicando o porquê da mudança, o que quebra
-e como foi testado.
-```
-
-Tipos: `feat` funcionalidade nova, `fix` correção, `docs` documentação, `refactor` reorganização sem mudar comportamento, `test` testes, `chore` manutenção, `perf` desempenho.
-
-Exemplos:
+Conventional Commits with the type in English, as the standard requires, and the description in English:
 
 ```
-feat(checkout): adiciona pagamento via Pix copia e cola
-fix(bot): reconecta sem apagar a sessão em erro 405
-docs(readme): explica instalação no Windows
+type(scope): short description in the imperative
+
+Optional body explaining why the change was made, what breaks,
+and how it was tested.
 ```
 
-## Regras
+Types: `feat` new feature, `fix` bug fix, `docs` documentation, `refactor` reorganization without changing behavior, `test` tests, `chore` maintenance, `perf` performance.
 
-- Descrição curta, no imperativo, sem ponto final, até umas 72 colunas. "Adiciona", "corrige", "remove", não "adicionado" nem "mudanças".
-- Um commit, uma mudança lógica. Correção de bug junto com funcionalidade nova no mesmo commit vira histórico ilegível e revert impossível.
-- O corpo explica o porquê, não repete o diff. Quem lê o código vê o que mudou; o commit precisa dizer por que precisou mudar.
-- Mudança que quebra compatibilidade leva `!` depois do tipo ou rodapé `BREAKING CHANGE:` explicando o impacto.
-- Nada de segredo, chave ou dado pessoal em mensagem de commit. Se entrou, trocar a chave é obrigatório, apagar do histórico não basta.
+Examples:
 
-## Descrição de PR
+```
+feat(checkout): add Pix copia e cola payment
+fix(bot): reconnect without wiping the session on error 405
+docs(readme): explain installation on Windows
+```
 
-Estrutura curta e completa:
+## Rules
 
-1. **O que muda** em duas ou três frases.
-2. **Por quê**, o problema que motivou.
-3. **Como testei**, passos reais, não "testado localmente".
-4. **Risco**, o que pode quebrar e como voltar atrás.
+- Short description, in the imperative, no trailing period, up to about 72 columns. "Add", "fix", "remove", not "added" or "changes".
+- One commit, one logical change. A bug fix bundled with a new feature in the same commit makes the history unreadable and a revert impossible.
+- The body explains why, it does not repeat the diff. Whoever reads the code sees what changed; the commit needs to say why it had to change.
+- A change that breaks compatibility gets a `!` after the type or a `BREAKING CHANGE:` footer explaining the impact.
+- No secrets, keys, or personal data in a commit message. If one got in, rotating the key is mandatory; deleting it from history is not enough.
 
-## Checklist final
+## PR description
 
-- [ ] Tipo e escopo certos, descrição no imperativo
-- [ ] Corpo explica o porquê quando a mudança não é óbvia
-- [ ] Nenhum segredo na mensagem nem no diff
+A short, complete structure:
+
+1. **What changes**, in two or three sentences.
+2. **Why**, the problem that motivated it.
+3. **How I tested**, real steps, not "tested locally".
+4. **Risk**, what could break and how to roll back.
+
+## Final checklist
+
+- [ ] Correct type and scope, description in the imperative
+- [ ] Body explains why when the change is not obvious
+- [ ] No secrets in the message or the diff

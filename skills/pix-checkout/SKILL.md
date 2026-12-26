@@ -1,51 +1,51 @@
 ---
 name: pix-checkout
-description: Implementa checkout Pix em loja ou sistema brasileiro, com QR Code, copia e cola, confirmação de pagamento e idempotência. Use quando o usuário pedir pagamento via Pix, cobrança Pix, webhook de Pix ou entrega após pagamento.
+description: Implement Pix checkout in a Brazilian store or system, with QR Code, copia e cola (copy-and-paste code), payment confirmation, and idempotency. Use when the user asks for payment via Pix, a Pix charge, a Pix webhook, or delivery after payment.
 license: MIT
 ---
 
-# Checkout Pix
+# Pix checkout
 
-Pix direto funcionando de ponta a ponta: gerar cobrança, mostrar QR e copia e cola, confirmar o pagamento sem confiar no navegador do cliente e entregar uma única vez.
+Direct Pix working end to end: generate the charge, show the QR code and the copia e cola (copy-and-paste) code, confirm payment without trusting the customer's browser, and deliver exactly once.
 
-## Antes de começar
+## Before you start
 
-Decida o modelo, porque ele muda tudo:
+Decide on the model, because it changes everything:
 
-1. **Pix direto na chave do vendedor**, com confirmação manual ou semiautomática. Simples, sem taxa de gateway, mas alguém precisa conferir o recebimento.
-2. **Gateway de pagamento** (Mercado Pago, Asaas, Efí e similares), com webhook automático. Tem taxa por transação, mas confirma sozinho em segundos.
+1. **Direct Pix to the seller's key**, with manual or semi-automatic confirmation. Simple, no gateway fee, but someone has to verify receipt.
+2. **Payment gateway** (Mercado Pago, Asaas, Efí, and similar), with an automatic webhook. There's a per-transaction fee, but it confirms on its own within seconds.
 
-Pergunte ao usuário qual modelo ele quer e se ele já tem conta e chave. Nunca invente chave Pix nem peça a senha do banco.
+Ask the user which model they want and whether they already have an account and a key. Never invent a Pix key or ask for their bank password.
 
-## Passo a passo
+## Step by step
 
-1. Gere o payload no servidor, nunca no navegador. O valor, o recebedor e o identificador do pedido (`txid`) nascem no backend a partir do pedido salvo. Se o front monta o payload, o cliente altera o valor.
-2. Mostre os dois formatos: QR Code para escanear e o código copia e cola com botão de copiar que copia o payload inteiro, com confirmação visual de que copiou. Payload cortado é a causa número um de "o Pix não funciona".
-3. Não exponha a chave Pix crua na tela se ela for telefone ou CPF. O payload já carrega o necessário; na interface mostre só nome do recebedor e valor.
-4. Confirmação:
-   - Com gateway: webhook valida assinatura, confere valor e `txid`, marca o pedido como pago uma única vez. Webhook chega duplicado: trate como idempotente, segunda chamada não entrega de novo.
-   - Manual: botão "já fiz o pagamento" só muda o estado para "aguardando conferência". Quem libera a entrega é a conferência no extrato, não o clique do cliente.
-5. Estados do pedido claros e separados: aguardando pagamento, aguardando conferência, pago, entregue, expirado. Cobrança Pix expira; pedido expirado gera cobrança nova, não reaproveita a antiga.
-6. Entrega só depois do estado pago, e registrada: o que foi entregue, quando e para quem. Se a entrega falhar no meio, o registro mostra onde parou.
+1. Generate the payload on the server, never in the browser. The amount, the recipient, and the order identifier (`txid`) are born in the backend from the saved order. If the front end builds the payload, the customer can change the amount.
+2. Show both formats: a QR Code to scan and the copia e cola code with a copy button that copies the entire payload, with visual confirmation that it copied. A truncated payload is the number one cause of "Pix isn't working."
+3. Don't expose the raw Pix key on screen if it's a phone number or CPF (Brazilian individual taxpayer ID). The payload already carries what's needed; in the interface, show only the recipient's name and the amount.
+4. Confirmation:
+   - With a gateway: the webhook validates the signature, checks the amount and `txid`, and marks the order as paid exactly once. Webhooks arrive duplicated: treat them as idempotent, so the second call doesn't deliver again.
+   - Manual: an "I've made the payment" button only moves the state to "awaiting verification." What releases delivery is checking the bank statement, not the customer's click.
+5. Clear, separate order states: awaiting payment, awaiting verification, paid, delivered, expired. A Pix charge expires; an expired order generates a new charge, it doesn't reuse the old one.
+6. Delivery only after the paid state, and recorded: what was delivered, when, and to whom. If delivery fails midway, the record shows where it stopped.
 
-## Armadilhas
+## Pitfalls
 
-- **Confiar no retorno do navegador.** Cliente fechando a aba, editando o valor ou clicando em "já paguei" sem pagar são casos normais, não exceção. A verdade é o webhook ou o extrato.
-- **Valor divergente.** Pagamento de valor diferente do pedido não libera entrega automática. Vai para conferência manual com o valor recebido visível.
-- **Dois pedidos, mesmo valor.** Sem `txid` único por pedido, dois pagamentos iguais viram um problema de identificação. Um identificador por cobrança, sempre.
-- **Taxa de entrega imediata escondida.** Se cobrar a mais para entregar na hora, mostre antes do pagamento, com o total fechado na tela do QR.
+- **Trusting the browser's return.** A customer closing the tab, editing the amount, or clicking "I've paid" without paying are normal cases, not exceptions. The truth is the webhook or the bank statement.
+- **Mismatched amount.** A payment for a different amount than the order doesn't release automatic delivery. It goes to manual verification with the received amount visible.
+- **Two orders, same amount.** Without a unique `txid` per order, two identical payments become an identification problem. One identifier per charge, always.
+- **Hidden instant-delivery fee.** If you charge extra to deliver right away, show it before payment, with the final total on the QR screen.
 
-## Ferramenta incluída
+## Included tool
 
-`scripts/gerar-payload-pix.js` gera o payload copia e cola no padrão EMV do Banco Central, com CRC16, para Pix estático e para conferir o payload que o seu servidor gerou:
+`scripts/gerar-payload-pix.js` generates the copia e cola payload in the Brazilian Central Bank's EMV (BR Code) standard, with CRC16, for static Pix and for checking the payload your server generated:
 
 ```bash
 node scripts/gerar-payload-pix.js --chave sua@chave --nome "Loja Exemplo" --cidade "Sao Paulo" --valor 49.90 --txid PEDIDO123
 ```
 
-## Checklist final
+## Final checklist
 
-- [ ] Payload gerado no servidor, com valor e `txid` do pedido
-- [ ] Copia e cola copia o código inteiro e confirma na tela
-- [ ] Webhook ou conferência manual libera a entrega uma única vez
-- [ ] Pedido expirado e pagamento divergente têm caminho definido
+- [ ] Payload generated on the server, with the order's amount and `txid`
+- [ ] Copia e cola copies the entire code and confirms on screen
+- [ ] Webhook or manual verification releases delivery exactly once
+- [ ] Expired orders and mismatched payments have a defined path

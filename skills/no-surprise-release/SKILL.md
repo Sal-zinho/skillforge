@@ -1,24 +1,24 @@
 ---
 name: no-surprise-release
-description: Prepara uma release com critério de bloqueio, checagem em staging, observação após publicar e reversão realista. Use para “dá para lançar?”, “checklist de produção”, rollout, feature flag ou rollback de uma mudança com risco. Não publica nem muda configuração sem autorização.
+description: Prepare a release with blocking criteria, a staging check, post-publish observation, and a realistic rollback. Use for "can we ship this?", "production checklist", rollout, feature flag, or rollback of a risky change. Does not publish or change configuration without authorization.
 license: MIT
 ---
 
-# Release sem surpresa
+# No-surprise release
 
-## Monte um cartão de lançamento
+## Put together a launch card
 
-- **O que entra:** versão/SHA, público atingido e fluxos críticos. Identifique ambiente, interfaces afetadas, jobs e mudanças de dados. Trate configuração e código como componentes separados.
-- **Bloqueios:** defina o que impede a promoção. Exemplo: a versão anterior não lê gravações da nova; o smoke test não consegue criar e reabrir um registro fictício em staging; a retomada após falha não foi ensaiada. Uma aprovação visual não é aprovação de publicação.
-- **Volta:** aponte a versão anterior, como desativar a flag e quem decide. Se houver dados alterados, explique o que voltar o código não desfaz. Se não houver rollback seguro, deixe claro se a estratégia é estabilizar via correção à frente ou impedir a promoção.
+- **What's going in:** version/SHA, affected audience, and critical flows. Identify the environment, affected interfaces, jobs, and data changes. Treat configuration and code as separate components.
+- **Blockers:** define what prevents promotion. Example: the previous version can't read records written by the new one; the smoke test can't create and reopen a dummy record in staging; recovery after failure hasn't been rehearsed. Visual approval is not approval to publish.
+- **Rollback:** name the previous version, how to turn off the flag, and who decides. If data has changed, explain what rolling back the code won't undo. If there's no safe rollback, make clear whether the strategy is to stabilize with a fix-forward or to block promotion.
 
-## Ensaiar sem tocar em produção
+## Rehearse without touching production
 
-1. Use a build que vai ser promovida e staging com dados fictícios, permissões equivalentes e integrações em modo de teste. Execute um fluxo crítico com condição de sucesso observável; registre o que não pôde ser provado.
-2. Se há mudança de schema ou contrato, publique primeiro a parte compatível, migre e valide, depois remova o antigo em outra etapa. Verifique versão antiga com estrutura expandida e versão nova antes/depois do preenchimento. Não assuma que backup existe ou que a restauração foi testada.
-3. Se houver rollout gradual, defina o grupo inicial, janela, volume mínimo e sinais para avançar ou parar. Use referência recente do próprio serviço para erro, latência e sucesso do fluxo; sem volume suficiente, pause a promoção ou faça inspeção manual em vez de declarar a versão saudável.
-4. Só publique ou altere a flag quando houver autorização para aquele ambiente. Após a promoção, confira a versão que atende tráfego, um smoke test permitido e as métricas observadas. Se faltarem aprovação, acesso ou sinais, entregue o cartão pronto sem declarar a release concluída.
+1. Use the build that will be promoted and staging with dummy data, equivalent permissions, and integrations in test mode. Run a critical flow with an observable success condition; record what couldn't be proven.
+2. If there's a schema or contract change, publish the compatible part first, migrate and validate, then remove the old part in a separate step. Verify the old version against the expanded structure and the new version before/after backfilling. Don't assume a backup exists or that a restore has been tested.
+3. If there's a gradual rollout, define the initial group, window, minimum volume, and signals to advance or stop. Use the service's own recent baseline for errors, latency, and flow success; without enough volume, pause promotion or inspect manually instead of declaring the version healthy.
+4. Only publish or flip the flag when you have authorization for that environment. After promotion, check the version serving traffic, a permitted smoke test, and the observed metrics. If approval, access, or signals are missing, hand over the card ready to go without declaring the release complete.
 
-**Exemplo:** renomear uma coluna de preferências. Primeiro aceite coluna nova e antiga; preencha a nova com progresso reiniciável; só elimine a antiga após confirmar que clientes antigos não dependem dela. Voltar apenas o deploy depois de remover a coluna não é reversão suficiente.
+**Example:** renaming a preferences column. First accept both the new and old columns; backfill the new one with resumable progress; only drop the old one after confirming old clients don't depend on it. Rolling back just the deploy after removing the column is not a sufficient reversal.
 
-Fontes: [Google SRE: rollout canário](https://sre.google/workbook/canarying-releases/) e [Prisma: migração expand-and-contract](https://www.prisma.io/docs/guides/database/data-migration).
+Sources: [Google SRE: canary rollout](https://sre.google/workbook/canarying-releases/) and [Prisma: expand-and-contract migration](https://www.prisma.io/docs/guides/database/data-migration).

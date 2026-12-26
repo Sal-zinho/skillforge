@@ -1,28 +1,28 @@
 ---
 name: validate-real-flow
-description: Valida uma entrega pela interface ou pelo ponto de entrada que a pessoa realmente usa. Use para provar que uma jornada web, mobile ou CLI funciona de ponta a ponta, que o efeito persistiu ou que uma revisão visual está pronta. Não se destina a escrever testes unitários isolados.
+description: Validates a delivery through the interface or entry point the person actually uses. Use to prove that a web, mobile, or CLI journey works end to end, that an effect persisted, or that a visual review is ready. Not intended for writing isolated unit tests.
 license: MIT
 ---
 
-# Validar o fluxo real
+# Validate the real flow
 
-## Antes de rodar
+## Before running
 
-- Identifique a versão, a rota ou comando, a conta e o ambiente certos. Prefira local, preview ou sandbox com dados fictícios. Não crie pedidos reais, não envie mensagens e não use contas de terceiros apenas para testar.
-- Escreva um aceite que possa falhar: “Ao salvar um novo endereço e recarregar, o mesmo endereço segue visível para a mesma conta.” Defina um caso de falha que também precise funcionar.
-- Escolha o menor risco de regressão ao redor do fluxo: acesso, persistência, duplicação ou saída alternativa. Teste ao menos o que a mudança afeta.
+- Identify the right version, route or command, account, and environment. Prefer local, preview, or sandbox with fake data. Do not create real orders, send messages, or use third-party accounts just to test.
+- Write an acceptance criterion that can fail: "After saving a new address and reloading, the same address is still visible for the same account." Define a failure case that also needs to work.
+- Pick the smallest regression risk around the flow: access, persistence, duplication, or alternative output. Test at least what the change affects.
 
-## Execute pela entrada certa
+## Run it through the right entry point
 
-1. **Reproduza como a pessoa usa.** Abra o navegador ou simulador disponível, use teclado/toque ou rode o CLI com entrada realista. Em web, teste o controle pelo texto, papel ou rótulo que o identifica. Não substitua essa etapa por editar estado, chamar o handler direto ou olhar o status do build.
-2. **Confirme resultado e efeito.** Observe a confirmação visível; se houve escrita, reabra ou recarregue por uma rota independente. Em ambiente isolado, confira que há um único registro/efeito quando o usuário repete uma ação que deveria ser idempotente.
-3. **Teste uma falha relevante.** Use, conforme o caso, campo inválido, rede simulada ou conta sem acesso. Confira mensagem acionável e que os dados não somem. Em UI, verifique foco visível, uso por teclado e se o controle fica acessível na largura de tela solicitada.
-4. **Separe as evidências.** Viewport estreita não é aparelho real. Resposta simulada não comprova integração. Uma captura prova o estado visível, não que o botão funcionou. Se não houver acesso, rode a camada disponível e diga exatamente o que faltou.
+1. **Reproduce it the way the person uses it.** Open the available browser or simulator, use keyboard/touch, or run the CLI with realistic input. On the web, test the control by the text, role, or label that identifies it. Do not substitute this step with editing state, calling the handler directly, or looking at the build status.
+2. **Confirm result and effect.** Observe the visible confirmation; if something was written, reopen or reload through an independent route. In an isolated environment, check that there is a single record/effect when the user repeats an action that should be idempotent.
+3. **Test a relevant failure.** Use, as appropriate, an invalid field, simulated network, or an account without access. Check for an actionable message and that data does not disappear. In UI, verify visible focus, keyboard use, and that the control stays reachable at the requested screen width.
+4. **Separate the evidence.** A narrow viewport is not a real device. A simulated response does not prove integration. A screenshot proves the visible state, not that the button worked. If there is no access, run the available layer and say exactly what was missing.
 
-## Saída curta
+## Short output
 
-Para cada cenário: **ambiente/versão | ação | esperado | observado | passou, falhou ou não executado**. Cite caminho de teste, log redigido, ou captura quando útil. Não junte resultados de ambientes diferentes como se fossem um único teste.
+For each scenario: **environment/version | action | expected | observed | passed, failed, or not run**. Cite a test path, redacted log, or screenshot when useful. Do not merge results from different environments as if they were a single test.
 
-**Exemplo:** “Salvar endereço: preview de teste, 390 px; vi a confirmação, mas o endereço sumiu após recarregar. Falhou persistência. Android físico não testado.”
+**Example:** "Save address: test preview, 390 px; I saw the confirmation, but the address disappeared after reloading. Persistence failed. Physical Android not tested."
 
-Fontes: [Claude Code: práticas de verificação](https://code.claude.com/docs/en/best-practices), [Playwright: testar o comportamento visível](https://playwright.dev/docs/best-practices) e [W3C: mensagens de formulário](https://www.w3.org/WAI/tutorials/forms/notifications/).
+Sources: [Claude Code: verification practices](https://code.claude.com/docs/en/best-practices), [Playwright: test visible behavior](https://playwright.dev/docs/best-practices), and [W3C: form messages](https://www.w3.org/WAI/tutorials/forms/notifications/).

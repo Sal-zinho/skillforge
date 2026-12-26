@@ -1,40 +1,40 @@
 ---
 name: supabase-rls
-description: Configura Supabase com Row Level Security sem vazar dados e sem travar o app. Use quando o usuário pedir tabela no Supabase, login, pedidos por usuário, painel admin, ou quando dado não aparece, insert falha em silêncio ou qualquer um consegue ler tudo.
+description: Configure Supabase with Row Level Security without leaking data and without locking up the app. Use when the user asks for a table in Supabase, login, per-user orders, an admin panel, or when data doesn't show up, an insert fails silently, or anyone can read everything.
 license: MIT
 ---
 
-# Supabase com RLS do jeito certo
+# Supabase with RLS done right
 
-Tabela protegida, dono enxergando só o que é dele, admin enxergando tudo, e nenhum insert morrendo em silêncio.
+A protected table, owners seeing only what's theirs, admins seeing everything, and no insert dying in silence.
 
-## Regras que não se negocia
+## Non-negotiable rules
 
-- RLS ativo em toda tabela com dado de usuário. Tabela sem RLS e com chave pública é banco aberto para a internet.
-- A chave `service_role` nunca vai para o navegador, nunca para o repositório, nunca para o chat. Ela ignora o RLS inteiro. Só existe em variável de ambiente do servidor.
-- A chave pública (`anon` ou publishable) pode ir para o front, porque quem protege é o RLS, não o segredo da chave.
+- RLS enabled on every table with user data. A table without RLS and with a public key is a database open to the internet.
+- The `service_role` key never goes to the browser, never to the repository, never to chat. It bypasses RLS entirely. It exists only in a server environment variable.
+- The public key (`anon` or publishable) can go to the front end, because what protects you is RLS, not the secrecy of the key.
 
-## Passo a passo
+## Step by step
 
-1. Crie a tabela já pensando no dono: coluna `user_id uuid` referenciando `auth.users`, preenchida pelo servidor ou por padrão `auth.uid()`. Sem dono na linha, não há política que salve.
-2. Ative o RLS e crie políticas por operação, não uma política genérica para tudo:
-   - `select`: dono lê as próprias linhas, `using (auth.uid() = user_id)`.
-   - `insert`: dono cria para si, `with check (auth.uid() = user_id)`.
-   - `update` e `delete`: idem, e só se o produto realmente precisa.
-3. Admin: política separada e explícita, por exemplo checando o e-mail do JWT ou uma tabela de admins. Não libere leitura geral "temporariamente" para o painel funcionar; é assim que vaza.
-4. Teste com usuário real, logado, no app de verdade. Testar só no SQL Editor engana: lá você roda como dono do banco e o RLS não se aplica do mesmo jeito.
-5. Insert que falha precisa aparecer: capture o erro da chamada e mostre ou registre. Insert silencioso é o bug clássico de "pedido não chegou no servidor" que leva dias para achar.
+1. Create the table with the owner in mind from the start: a `user_id uuid` column referencing `auth.users`, filled in by the server or defaulting to `auth.uid()`. Without an owner on the row, no policy can save you.
+2. Enable RLS and create policies per operation, not one generic policy for everything:
+   - `select`: the owner reads their own rows, `using (auth.uid() = user_id)`.
+   - `insert`: the owner creates for themselves, `with check (auth.uid() = user_id)`.
+   - `update` and `delete`: same, and only if the product really needs them.
+3. Admin: a separate, explicit policy, for example checking the JWT email or an admins table. Don't allow general reads "temporarily" to make the panel work; that's how leaks happen.
+4. Test with a real, logged-in user in the real app. Testing only in the SQL Editor is misleading: there you run as the database owner and RLS doesn't apply the same way.
+5. A failing insert has to surface: capture the error from the call and show or log it. A silent insert is the classic "the order never reached the server" bug that takes days to find.
 
-## Armadilhas
+## Pitfalls
 
-- **Login social sem sincronizar o id.** Quem entra com Google pode não ter o `user_id` salvo no estado local do app. Antes de gravar, pegue o id da sessão atual do Supabase, não de um campo que pode estar vazio. Insert abortado por id vazio, sem erro na tela, é exatamente esse caso.
-- **Convidado não grava.** Se a regra é pedido só de usuário logado, deixe isso explícito na interface. Pedido de convidado salvo só no aparelho some na troca de celular e o suporte não tem o que consultar.
-- **Política certa, tabela errada.** Conferiu a política mas o dado não aparece? Confira se está olhando o projeto e a tabela certos, e se a linha realmente foi gravada. Tabela vazia e RLS bloqueando parecem iguais pela tela do admin.
-- **Atualizar política sem testar os dois lados.** Depois de mexer em RLS, teste como dono, como outro usuário e como admin. Os três.
+- **Social login without syncing the id.** Someone signing in with Google may not have `user_id` saved in the app's local state. Before writing, get the id from the current Supabase session, not from a field that might be empty. An insert aborted over an empty id, with no error on screen, is exactly this case.
+- **Guests don't get saved.** If the rule is orders only for logged-in users, make that explicit in the interface. A guest order saved only on the device disappears when they switch phones, and support has nothing to look up.
+- **Right policy, wrong table.** Checked the policy but the data doesn't show up? Check you're looking at the right project and table, and that the row was actually written. An empty table and RLS blocking look the same from the admin screen.
+- **Updating a policy without testing both sides.** After touching RLS, test as the owner, as another user, and as admin. All three.
 
-## Checklist final
+## Final checklist
 
-- [ ] RLS ativo e políticas por operação criadas
-- [ ] `service_role` só no servidor, fora do código e do git
-- [ ] Teste real como dono, outro usuário e admin
-- [ ] Erro de insert visível, nunca silencioso
+- [ ] RLS enabled and per-operation policies created
+- [ ] `service_role` only on the server, out of the code and out of git
+- [ ] Real test as owner, another user, and admin
+- [ ] Insert errors visible, never silent

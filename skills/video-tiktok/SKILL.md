@@ -1,38 +1,38 @@
 ---
 name: video-tiktok
-description: Cria vídeo vertical 1080x1920 para TikTok, Reels e Shorts, com roteiro, narração em português e legendas. Use quando o usuário pedir vídeo para TikTok, anúncio em vídeo, vídeo narrado ou render com HyperFrames, Remotion ou ffmpeg.
+description: Creates a 1080x1920 vertical video for TikTok, Reels, and Shorts, with a script, English narration, and captions. Use when the user asks for a TikTok video, a video ad, a narrated video, or a render with HyperFrames, Remotion, or ffmpeg.
 license: MIT
 ---
 
-# Vídeo vertical para TikTok e Reels
+# Vertical video for TikTok and Reels
 
-Vídeo 1080x1920 que prende nos primeiros segundos, com narração em português, legenda legível e render conferido quadro a quadro antes de entregar.
+A 1080x1920 video that hooks viewers in the first seconds, with English narration, readable captions, and a render checked frame by frame before delivery.
 
-## Antes de começar
+## Before you start
 
-- Defina a promessa do vídeo numa frase. Se não cabe numa frase, o roteiro ainda não está pronto.
-- Duração alvo: anúncio e conteúdo curto funcionam entre 20 e 40 segundos. Cada cena precisa justificar o tempo que ocupa.
-- Voz: narração em pt-BR com voz natural. Gere o áudio antes de montar as cenas, porque a duração da fala manda no tempo de cada cena, não o contrário.
+- Define the video's promise in one sentence. If it does not fit in one sentence, the script is not ready yet.
+- Target length: ads and short content work between 20 and 40 seconds. Every scene needs to justify the time it takes.
+- Voice: narration in English with a natural voice, unless the user asks for another language. Generate the audio before assembling the scenes, because the speech duration drives each scene's timing, not the other way around.
 
-## Passo a passo
+## Step by step
 
-1. Roteiro em cenas curtas: gancho nos 2 primeiros segundos (a dor ou o resultado, nunca "olá pessoal"), desenvolvimento em blocos de uma ideia, fechamento com chamada clara.
-2. Gere a narração cena a cena e meça a duração real de cada áudio. Monte a linha do tempo a partir dessas durações.
-3. Componha em 1080x1920, com margem segura: nada importante nos 250px de baixo, onde ficam legenda da plataforma, botões e descrição.
-4. Legenda queimada, palavra ou frase curta por vez, fonte grande e contraste alto. Muita gente assiste sem som; sem legenda, o vídeo não existe para essas pessoas.
-5. Música só se ajudar. Trilha alta competindo com a narração derruba a compreensão; na dúvida, sem música ou bem baixa.
-6. Renderize e confira o arquivo final: abra, assista inteiro, pause em cada cena. Confira corte de texto na borda, sincronia da legenda com a voz e o último quadro.
+1. Script in short scenes: hook in the first 2 seconds (the pain or the result, never "hey everyone"), development in one-idea blocks, closing with a clear call to action.
+2. Generate the narration scene by scene and measure each audio clip's real duration. Build the timeline from those durations.
+3. Compose in 1080x1920 with a safe margin: nothing important in the bottom 250px, where the platform caption, buttons, and description sit.
+4. Burned-in captions, one word or short phrase at a time, large font and high contrast. Many people watch without sound; without captions, the video does not exist for them.
+5. Music only if it helps. A loud track competing with the narration kills comprehension; when in doubt, no music or very low music.
+6. Render and check the final file: open it, watch it in full, pause on every scene. Check for text clipped at the edge, caption sync with the voice, and the last frame.
 
-## Armadilhas
+## Pitfalls
 
-- **Texto cortado na borda.** Título que cabe no preview do editor pode estourar no render. Confira o arquivo final, não a prévia.
-- **Cena repetida disfarçada.** Sequência de telas iguais com texto trocado cansa e derruba retenção. Cada cena muda o visual de verdade.
-- **Copiar vídeo de outro criador.** Formato e estrutura podem inspirar; roteiro, falas e cenas precisam ser originais. Cópia derruba alcance e pode gerar strike.
-- **Render sem conferir.** Arquivo gerado não é arquivo bom. Sem assistir o resultado final, não entregue.
+- **Text clipped at the edge.** A title that fits in the editor preview can overflow in the render. Check the final file, not the preview.
+- **A repeated scene in disguise.** A sequence of identical screens with swapped text is tiring and kills retention. Every scene truly changes the visual.
+- **Copying another creator's video.** Format and structure can inspire; script, lines, and scenes need to be original. Copying kills reach and can earn a strike.
+- **Rendering without checking.** A generated file is not a good file. Without watching the final result, do not deliver it.
 
-## Checklist final
+## Final checklist
 
-- [ ] Gancho nos 2 primeiros segundos
-- [ ] Narração pt-BR sincronizada com as cenas
-- [ ] Legenda legível e dentro da margem segura
-- [ ] Vídeo final assistido inteiro, sem corte nem cena repetida
+- [ ] Hook in the first 2 seconds
+- [ ] English narration (or the language the user asked for) synced with the scenes
+- [ ] Captions readable and inside the safe margin
+- [ ] Final video watched in full, with no clipping or repeated scenes

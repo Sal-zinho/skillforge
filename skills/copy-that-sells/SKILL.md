@@ -1,51 +1,51 @@
 ---
 name: copy-that-sells
-description: Escreve copy de venda em português para página de produto, anúncio, loja e WhatsApp. Use quando o usuário pedir texto de venda, descrição de produto, anúncio, página de captura, mensagem para cliente ou melhorar conversão.
+description: Writes sales copy in English for product pages, ads, stores, and WhatsApp. Use when the user asks for sales text, a product description, an ad, a landing page, a message to a customer, or improving conversion.
 license: MIT
 ---
 
-# Copy que vende
+# Copy that sells
 
-Texto que faz a pessoa certa entender a oferta, confiar e agir, sem promessa que o produto não cumpre.
+Text that makes the right person understand the offer, trust it, and act, without a promise the product does not keep.
 
-## Antes de escrever
+## Before writing
 
-Responda, nem que seja mentalmente:
+Answer, even if only mentally:
 
-1. Quem compra, e qual problema essa pessoa tem hoje?
-2. O que exatamente ela recebe, em itens concretos?
-3. Por que comprar aqui e agora, e não depois ou de outro?
-4. Qual é a maior objeção dela, e qual é a resposta honesta?
+1. Who buys, and what problem does that person have today?
+2. What exactly do they receive, in concrete items?
+3. Why buy here and now, and not later or from someone else?
+4. What is their biggest objection, and what is the honest answer?
 
-Sem essas respostas, copy vira adjetivo. Se faltar informação, pergunte ao usuário em vez de inventar benefício.
+Without those answers, copy becomes adjectives. If information is missing, ask the user instead of inventing a benefit.
 
-## Estrutura que funciona
+## A structure that works
 
-1. **Título com o resultado ou a dor**, específico. "Bot de figurinhas no seu WhatsApp em 5 minutos" vende mais que "Solução completa de automação".
-2. **Subtítulo que explica o como** em uma frase, para quem é e o que não precisa ter.
-3. **O que está incluído**, em lista concreta. Item vago não conta como benefício.
-4. **Prova**: número real, depoimento com nome, demonstração, garantia clara. Sem prova inventada, nunca.
-5. **Preço com contexto**: valor total, forma de pagamento, o que acontece depois de pagar e em quanto tempo entrega.
-6. **Objeções respondidas** antes da pergunta: prazo, suporte, troca, reembolso conforme a regra real da loja.
-7. **Chamada única e clara.** Um botão, um verbo, sem três ações competindo.
+1. **Headline with the result or the pain**, specific. "A sticker bot on your WhatsApp in 5 minutes" sells more than "A complete automation solution".
+2. **Subtitle that explains the how** in one sentence: who it is for and what they do not need to have.
+3. **What is included**, as a concrete list. A vague item does not count as a benefit.
+4. **Proof**: a real number, a testimonial with a name, a demonstration, a clear guarantee. Never invented proof.
+5. **Price with context**: total amount, payment method, what happens after paying, and how long delivery takes.
+6. **Objections answered** before they are asked: timeframe, support, exchanges, refunds according to the store's real policy.
+7. **One clear call to action.** One button, one verb, no three actions competing.
 
-## Por canal
+## By channel
 
-- **Página de produto:** título, imagem real, incluído, prova, preço, objeções. Escaneável no celular.
-- **Anúncio curto:** dor ou resultado na primeira linha, prova ou número na segunda, chamada na terceira. O resto é desperdício de clique.
-- **WhatsApp:** mensagem de pessoa, não de panfleto. Curta, com o preço e o próximo passo. Nada de bloco gigante com emoji em toda linha.
-- **Descrição de marketplace:** palavras que o comprador busca no título, especificação completa no corpo, prazo e garantia visíveis.
+- **Product page:** headline, real image, what is included, proof, price, objections. Scannable on mobile.
+- **Short ad:** pain or result in the first line, proof or a number in the second, call to action in the third. The rest is wasted clicks.
+- **WhatsApp:** a message from a person, not a flyer. Short, with the price and the next step. No giant block with an emoji on every line.
+- **Marketplace description:** words the buyer searches for in the title, full specifications in the body, timeframe and guarantee visible.
 
-## Armadilhas
+## Pitfalls
 
-- **Promessa maior que a entrega.** Vende uma vez e gera reembolso, avaliação ruim e suporte infinito. Nome do produto e copy dizem exatamente o que entrega.
-- **Urgência falsa.** "Só hoje" todo dia destrói confiança. Escassez só quando é real.
-- **Falar de você em vez do cliente.** "Somos líderes em inovação" não responde "o que eu ganho com isso".
-- **Preço escondido.** Quem precisa caçar o preço assume que é caro e vai embora.
+- **A promise bigger than the delivery.** It sells once and generates refunds, bad reviews, and endless support. The product name and the copy say exactly what it delivers.
+- **Fake urgency.** "Today only" every day destroys trust. Scarcity only when it is real.
+- **Talking about yourself instead of the customer.** "We are leaders in innovation" does not answer "what do I get out of this".
+- **Hidden price.** Whoever has to hunt for the price assumes it is expensive and leaves.
 
-## Checklist final
+## Final checklist
 
-- [ ] Título específico, com resultado ou dor
-- [ ] Incluído, prova, preço e prazo visíveis
-- [ ] Nenhuma promessa que o produto não cumpre
-- [ ] Uma chamada clara, lida no celular sem esforço
+- [ ] Specific headline, with a result or a pain
+- [ ] What is included, proof, price, and timeframe visible
+- [ ] No promise the product does not keep
+- [ ] One clear call to action, read on mobile without effort

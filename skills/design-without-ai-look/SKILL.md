@@ -1,46 +1,46 @@
 ---
 name: design-without-ai-look
-description: Cria e revisa interface web sem cara de template gerado por IA, com tipografia, cor, espaçamento e hierarquia de verdade. Use quando o usuário pedir landing page, site bonito, melhorar visual, design de interface, ou disser que está genérico, feio ou com cara de IA.
+description: Creates and reviews web interfaces without the look of an AI-generated template, with real typography, color, spacing, and hierarchy. Use when the user asks for a landing page, a beautiful site, a visual improvement, or interface design, or says it looks generic, ugly, or AI-made.
 license: MIT
 ---
 
-# Design sem cara de IA
+# Design without the AI look
 
-Interface que parece feita por gente que entende do produto, não por template. O problema raramente é falta de efeito: é falta de decisão.
+An interface that looks made by people who understand the product, not by a template. The problem is rarely a lack of effects: it is a lack of decisions.
 
-## Diagnóstico rápido
+## Quick diagnosis
 
-Cara de IA costuma ser a soma disto: gradiente roxo-azul em tudo, card arredondado igual para todo conteúdo, sombra suave em todo elemento, título genérico com subtítulo genérico, espaçamento uniforme sem hierarquia, ícone decorativo que não significa nada e texto que poderia ser de qualquer empresa.
+The AI look is usually the sum of this: a purple-blue gradient on everything, the same rounded card for all content, a soft shadow on every element, a generic headline with a generic subheading, uniform spacing with no hierarchy, a decorative icon that means nothing, and text that could belong to any company.
 
-Antes de redesenhar, nomeie o que está genérico na tela atual. Corrigir sem diagnóstico vira troca de template.
+Before redesigning, name what is generic on the current screen. Fixing without a diagnosis just swaps one template for another.
 
-## Decisões que mudam o resultado
+## Decisions that change the result
 
-1. **Uma ideia visual por página.** Escolha um elemento protagonista: tipografia grande, uma cor forte usada com parcimônia, uma imagem real do produto, um número enorme. O resto fica quieto para o protagonista aparecer.
-2. **Tipografia com hierarquia de verdade.** Tamanhos bem diferentes entre título, subtítulo e corpo. Título apertado no espaçamento entre letras, corpo confortável de ler, no máximo duas famílias. Fonte padrão do sistema sem nenhuma escolha tipográfica é o sinal mais rápido de template.
-3. **Cor com função.** Fundo neutro, texto com contraste alto, uma cor de ação para o que é clicável e importante. Se tudo é colorido, nada é importante. Confira contraste de texto pequeno: bonito e ilegível é só ilegível.
-4. **Espaçamento como estrutura.** Agrupe o que pertence junto, afaste o que é outra coisa. Seções respiram com margens generosas e consistentes. Grade alinhada: elementos que começam na mesma linha vertical passam sensação de capricho imediata.
-5. **Conteúdo específico.** Troque "soluções inovadoras para o seu negócio" pelo que o produto faz, para quem, com número ou exemplo real. Design bom com texto genérico continua parecendo gerado.
-6. **Detalhe que só este produto teria.** Um padrão, uma ilustração, um jeito próprio de mostrar preço, depoimento com nome e foto reais. Um detalhe autêntico vale mais que dez efeitos.
+1. **One visual idea per page.** Choose a leading element: large typography, one strong color used sparingly, a real image of the product, a huge number. Everything else stays quiet so the lead can stand out.
+2. **Typography with real hierarchy.** Clearly different sizes for headline, subheading, and body. Headline tight in letter spacing, body comfortable to read, at most two families. The default system font with no typographic choice at all is the fastest sign of a template.
+3. **Color with a function.** Neutral background, high-contrast text, one action color for what is clickable and important. If everything is colorful, nothing is important. Check the contrast of small text: beautiful and unreadable is just unreadable.
+4. **Spacing as structure.** Group what belongs together, separate what is something else. Sections breathe with generous, consistent margins. Aligned grid: elements that start on the same vertical line immediately feel carefully made.
+5. **Specific content.** Replace "innovative solutions for your business" with what the product does, for whom, with a real number or example. Good design with generic text still looks generated.
+6. **A detail only this product would have.** A pattern, an illustration, its own way of showing price, a testimonial with a real name and photo. One authentic detail is worth more than ten effects.
 
-## Processo
+## Process
 
-1. Entenda produto, público e a ação principal da página antes de abrir o editor.
-2. Defina paleta curta, tipografia e escala de espaçamento. Escreva essas decisões e siga.
-3. Monte a página em preto e branco primeiro: se a hierarquia funciona sem cor, a cor só melhora.
-4. Aplique cor e detalhe por último, um de cada vez, conferindo no celular a cada passo.
-5. Revise com a tela pequena primeiro. A maioria visita pelo celular, e é lá que título estoura, botão some e margem quebra.
+1. Understand the product, the audience, and the page's main action before opening the editor.
+2. Define a short palette, typography, and a spacing scale. Write those decisions down and follow them.
+3. Build the page in black and white first: if the hierarchy works without color, color only improves it.
+4. Apply color and detail last, one at a time, checking on mobile at each step.
+5. Review with the small screen first. Most people visit on mobile, and that is where headlines overflow, buttons disappear, and margins break.
 
-## Armadilhas
+## Pitfalls
 
-- **Animação escondendo falta de conteúdo.** Movimento não salva página vazia, e animação que trava ou atrasa o clique irrita. Anime para guiar o olho, não para enfeitar.
-- **Copiar a referência inteira.** Referência serve para entender o tipo de solução, não para clonar texto, estrutura e visual de outro produto. O resultado precisa ser do seu produto.
-- **Componente pronto sem adaptação.** Biblioteca de componentes acelera, mas usar tudo no padrão visual dela é exatamente a cara de template. Ajuste raio, cor, fonte e espaçamento para a identidade definida.
-- **Só desktop.** Página aprovada no monitor e quebrada no celular é página quebrada.
+- **Animation hiding a lack of content.** Motion does not save an empty page, and animation that stutters or delays the click is irritating. Animate to guide the eye, not to decorate.
+- **Copying the whole reference.** A reference helps you understand the type of solution, not clone another product's text, structure, and visuals. The result needs to belong to your product.
+- **Off-the-shelf component without adaptation.** A component library speeds things up, but using everything in its default visual style is exactly the template look. Adjust radius, color, font, and spacing to the defined identity.
+- **Desktop only.** A page approved on a monitor and broken on mobile is a broken page.
 
-## Checklist final
+## Final checklist
 
-- [ ] Um protagonista visual claro por tela
-- [ ] Hierarquia legível em preto e branco
-- [ ] Texto específico do produto, sem frase genérica
-- [ ] Conferido no celular, sem corte nem estouro
+- [ ] One clear visual lead per screen
+- [ ] Hierarchy readable in black and white
+- [ ] Product-specific text, with no generic phrases
+- [ ] Checked on mobile, with nothing cut off or overflowing

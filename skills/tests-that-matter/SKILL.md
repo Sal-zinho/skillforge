@@ -1,44 +1,44 @@
 ---
 name: tests-that-matter
-description: Escreve testes automatizados que pegam bug de verdade, sem cobertura decorativa. Use quando o usuário pedir testes, TDD, cobertura, testar função ou API, ou depois de corrigir um bug que não pode voltar.
+description: Writes automated tests that catch real bugs, without decorative coverage. Use when the user asks for tests, TDD, coverage, testing a function or API, or after fixing a bug that must not come back.
 license: MIT
 ---
 
-# Testes que importam
+# Tests that matter
 
-Teste bom é o que falha quando o comportamento quebra e passa quando está certo, sem precisar ser reescrito a cada refatoração.
+A good test fails when the behavior breaks and passes when it is right, without needing to be rewritten at every refactor.
 
-## O que testar primeiro
+## What to test first
 
-1. **Regra de negócio e dinheiro.** Cálculo de preço, desconto, taxa, permissão, estado de pedido. Errar aqui custa caro.
-2. **Bug já corrigido.** Todo bug que já mordeu ganha um teste que reproduz o caso exato. É o teste com maior retorno que existe.
-3. **Fronteiras.** Lista vazia, zero, valor máximo, texto com acento, data virando mês, usuário sem permissão.
-4. **Integração crítica.** O caminho principal de ponta a ponta: cadastrar, pagar, entregar. Poucos, mas reais.
+1. **Business rules and money.** Price calculation, discount, fee, permission, order state. Getting this wrong is expensive.
+2. **Bugs already fixed.** Every bug that has already bitten gets a test reproducing the exact case. It is the highest-return test there is.
+3. **Boundaries.** Empty list, zero, maximum value, text with accents, date rolling into a new month, user without permission.
+4. **Critical integration.** The main path end to end: sign up, pay, deliver. Few, but real.
 
-Não teste getter trivial, framework alheio nem detalhe interno que muda toda semana. Cobertura alta com teste fraco é número bonito e proteção zero.
+Do not test trivial getters, someone else's framework, or internal details that change every week. High coverage with weak tests is a pretty number and zero protection.
 
-## Como escrever
+## How to write them
 
-- Um comportamento por teste, nome que descreve o comportamento: `rejeita pagamento com valor diferente do pedido`, não `teste1`.
-- Estrutura visível: prepara, executa, confere. Se precisa de comentário para entender o teste, ele está grande demais.
-- Teste comportamento público, não implementação. Refatorar por dentro não deveria quebrar teste.
-- Dado de teste mínimo e explícito. Fixture gigante compartilhada faz todo teste depender de tudo.
-- Tempo, aleatoriedade e rede sob controle: relógio fixo, semente fixa, serviço externo substituído. Teste que falha às vezes é pior que teste nenhum, porque ensina a ignorar falha.
+- One behavior per test, with a name that describes the behavior: `rejects payment with an amount different from the order`, not `test1`.
+- Visible structure: arrange, act, assert. If it needs a comment to be understood, the test is too big.
+- Test public behavior, not implementation. Refactoring the inside should not break tests.
+- Minimal, explicit test data. A giant shared fixture makes every test depend on everything.
+- Time, randomness, and network under control: fixed clock, fixed seed, external service replaced. A test that fails sometimes is worse than no test, because it teaches people to ignore failures.
 
-## TDD sem religião
+## TDD without religion
 
-Escrever o teste antes ajuda quando a regra é clara e o desenho ainda não existe: o teste vira a especificação. Para explorar interface ou protótipo, prototipe primeiro e teste o que ficar. O que não pode é código de regra importante nascer e crescer sem teste nenhum.
+Writing the test first helps when the rule is clear and the design does not exist yet: the test becomes the specification. To explore an interface or prototype, prototype first and test what stays. What cannot happen is important rule code being born and growing with no tests at all.
 
-## Armadilhas
+## Pitfalls
 
-- **Mock de tudo.** Se tudo é mock, o teste prova que o mock funciona. Mock só na fronteira: rede, relógio, serviço pago.
-- **Teste que nunca falha.** Quebre o código de propósito uma vez e veja o teste acusar. Teste que passa com o código quebrado é decoração.
-- **Assert fraco.** Conferir só que "não deu erro" ou que o retorno "não é nulo" deixa o bug passar sorrindo. Confira o valor exato esperado.
-- **Suíte lenta demais.** Teste que demora minutos não é rodado. Separe rápido de lento e rode o rápido sempre.
+- **Mocking everything.** If everything is a mock, the test proves the mock works. Mock only at the boundary: network, clock, paid service.
+- **A test that never fails.** Break the code on purpose once and watch the test catch it. A test that passes with broken code is decoration.
+- **Weak assertions.** Checking only that "it did not error" or that the return "is not null" lets the bug sail through. Check the exact expected value.
+- **A suite that is too slow.** Tests that take minutes do not get run. Separate fast from slow and always run the fast ones.
 
-## Checklist final
+## Final checklist
 
-- [ ] Regra importante e bug antigo cobertos
-- [ ] Nome do teste descreve o comportamento
-- [ ] Teste falha quando o código quebra de propósito
-- [ ] Suíte rápida roda inteira sem falha intermitente
+- [ ] Important rules and old bugs covered
+- [ ] Test name describes the behavior
+- [ ] Test fails when the code is broken on purpose
+- [ ] Fast suite runs in full with no intermittent failures

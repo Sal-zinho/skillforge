@@ -1,53 +1,53 @@
 ---
 name: whatsapp-baileys-bot
-description: Cria, corrige e mantém bot de WhatsApp com Baileys em Node.js: pareamento, sessão persistente, comandos, figurinhas e reconexão. Use quando o usuário pedir bot de WhatsApp, figurinha, responder comando no WhatsApp, ou colar erro de conexão do Baileys (405, 408, 428, Connection closed).
+description: Creates, fixes, and maintains a WhatsApp bot with Baileys in Node.js — pairing, persistent session, commands, stickers (figurinhas), and reconnection. Use when the user asks for a WhatsApp bot, stickers, answering a command on WhatsApp, or pastes a Baileys connection error (405, 408, 428, Connection closed).
 license: MIT
 ---
 
-# Bot de WhatsApp com Baileys
+# WhatsApp bot with Baileys
 
-Bot funcional com pareamento, sessão persistente, comandos e reconexão automática, sem cair nas armadilhas que fazem o bot morrer em produção.
+A working bot with pairing, a persistent session, commands, and automatic reconnection, without falling into the traps that kill bots in production.
 
-## Antes de começar
+## Before you start
 
-- Node.js 20+ e um número de WhatsApp para o bot. Avise o usuário: Baileys é biblioteca não oficial, existe risco de banimento do número. Use número separado, nunca o pessoal principal.
-- Decida onde o bot vai rodar: PC ligado, VPS ou serviço. Bot de WhatsApp precisa de processo vivo 24h; se a máquina dorme, o bot dorme.
+- Node.js 20+ and a WhatsApp number for the bot. Warn the user: Baileys is an unofficial library, and there is a risk of the number being banned. Use a separate number, never the main personal one.
+- Decide where the bot will run: an always-on PC, a VPS, or a service. A WhatsApp bot needs a process alive 24/7; if the machine sleeps, the bot sleeps.
 
-## Passo a passo
+## Step by step
 
-1. Instale e fixe a versão que pareia. Versões novas do Baileys às vezes quebram o pareamento; se o código de pareamento nunca completa, teste a última versão estável anterior antes de culpar o código.
+1. Install and pin the version that pairs. New Baileys versions sometimes break pairing; if the pairing code never completes, test the previous stable version before blaming the code.
 
 ```bash
 npm init -y
 npm install @whiskeysockets/baileys qrcode-terminal pino
 ```
 
-2. Sessão persistente com `useMultiFileAuthState` numa pasta própria, por exemplo `sessao/`. Essa pasta é o login do bot: nunca apague, nunca commite, coloque no `.gitignore`. Perder a pasta significa parear de novo.
+2. Persistent session with `useMultiFileAuthState` in its own folder, for example `session/`. That folder is the bot's login: never delete it, never commit it, put it in `.gitignore`. Losing the folder means pairing again.
 
-3. Pareamento: ofereça os dois caminhos, QR Code no terminal e código de 8 letras (`requestPairingCode`). O código expira rápido; gere um novo a cada tentativa e mostre na hora.
+3. Pairing: offer both paths, QR code in the terminal and the 8-character code (`requestPairingCode`). The code expires fast; generate a new one on each attempt and show it right away.
 
-4. Trate `connection.update` por completo:
-   - `open`: logue o número conectado. É essa linha que prova que o bot está vivo.
-   - `close`: leia o `statusCode` do erro. `loggedOut` (401) significa sessão inválida, só resolve pareando de novo. Os demais pedem reconexão com espera crescente (backoff), nunca loop apertado.
-   - Erro 405 costuma ser bloqueio temporário do WhatsApp contra a sessão ou o IP. Não adianta reiniciar em loop: espere, e ele volta sozinho com a sessão salva. Apagar a sessão nesse caso só piora.
-   - Erro 408 é timeout de handshake, geralmente transitório. Reconecte uma vez e confira o log.
+4. Handle `connection.update` in full:
+   - `open`: log the connected number. That line is what proves the bot is alive.
+   - `close`: read the error's `statusCode`. `loggedOut` (401) means an invalid session, only fixed by pairing again. The rest call for reconnection with increasing waits (backoff), never a tight loop.
+   - Error 405 is usually a temporary WhatsApp block against the session or IP. Restarting in a loop does not help: wait, and it comes back on its own with the saved session. Deleting the session in this case only makes it worse.
+   - Error 408 is a handshake timeout, generally transient. Reconnect once and check the log.
 
-5. Comandos: escute `messages.upsert`, ignore mensagens do próprio bot (`fromMe`) fora da conversa consigo mesmo, e responda só a comandos com prefixo claro, por exemplo `!ajuda`, `!s`. Sem prefixo, o bot responde a conversa normal e vira spam.
+5. Commands: listen to `messages.upsert`, ignore the bot's own messages (`fromMe`) outside the chat with itself, and reply only to commands with a clear prefix, for example `!help`, `!s`. Without a prefix, the bot answers normal conversation and becomes spam.
 
-6. Figurinhas: converta para WebP 512x512 com ffmpeg. Estática até 100 KB, animada até 500 KB e no máximo 10 segundos. Preencha o quadrado cortando as bordas em vez de deixar barra, e garanta canal alfa (`format=rgba`) antes de qualquer pad, senão a transparência vira fundo preto.
+6. Stickers (figurinhas, as they are called in Brazil): convert to 512x512 WebP with ffmpeg. Static up to 100 KB, animated up to 500 KB and at most 10 seconds. Fill the square by cropping the edges instead of leaving bars, and ensure an alpha channel (`format=rgba`) before any pad, otherwise transparency becomes a black background.
 
-7. Rodando 24h: use um supervisor de verdade (systemd no Linux, PM2 ou serviço no Windows) com restart automático. Se o ambiente apaga arquivos de sistema ao reiniciar, como algumas VMs fazem com `/etc`, deixe uma cópia da unidade do serviço dentro do projeto e um script ou vigia que restaura.
+7. Running 24/7: use a real supervisor (systemd on Linux, PM2 or a service on Windows) with automatic restart. If the environment wipes system files on reboot, as some VMs do with `/etc`, keep a copy of the service unit inside the project and a script or watcher that restores it.
 
-## Armadilhas
+## Pitfalls
 
-- **"O bot iniciou" não é "o bot conectou".** Processo vivo com erro 405 em loop parece saudável no `systemctl status`. Só confie na linha de conexão aberta no log, ou numa mensagem de teste respondida.
-- **Sessão em pasta temporária some.** `/tmp` é limpo sem aviso em vários ambientes. Sessão fica na pasta do projeto, com backup.
-- **Responder a si mesmo em loop.** Sem filtrar `fromMe` e sem prefixo de comando, o bot entra em conversa infinita consigo mesmo ou com outro bot.
-- **Mídia grande trava o envio.** Vídeo sem converter estoura limite e tempo. Converta e limite duração e tamanho antes de enviar, e tenha um plano B: se a versão animada falhar, mande a estática com um aviso curto.
+- **"The bot started" is not "the bot connected".** A live process looping on error 405 looks healthy in `systemctl status`. Only trust the open-connection line in the log, or a test message answered.
+- **A session in a temporary folder disappears.** `/tmp` is cleaned without warning in many environments. The session lives in the project folder, with a backup.
+- **Replying to itself in a loop.** Without filtering `fromMe` and without a command prefix, the bot ends up in an endless conversation with itself or with another bot.
+- **Large media stalls sending.** Unconverted video blows past limits and timeouts. Convert and cap duration and size before sending, and have a plan B: if the animated version fails, send the static one with a short note.
 
-## Checklist final
+## Final checklist
 
-- [ ] Log mostra conexão aberta com o número do bot
-- [ ] Comando de teste respondido de outro número
-- [ ] Pasta de sessão fora do git e com backup
-- [ ] Supervisor reinicia o bot sozinho e ele reconecta sem parear de novo
+- [ ] Log shows an open connection with the bot's number
+- [ ] Test command answered from another number
+- [ ] Session folder outside git and backed up
+- [ ] Supervisor restarts the bot on its own and it reconnects without pairing again

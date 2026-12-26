@@ -1,41 +1,41 @@
 ---
 name: systematic-debugging
-description: Depura bug de forma metódica, reproduzindo, isolando a causa e corrigindo sem quebrar o resto. Use quando algo não funciona, dá erro intermitente, funcionava e parou, ou o usuário colar stack trace e pedir ajuda para descobrir a causa.
+description: Debugs a bug methodically, reproducing it, isolating the cause, and fixing it without breaking everything else. Use when something does not work, fails intermittently, used to work and stopped, or the user pastes a stack trace and asks for help finding the cause.
 license: MIT
 ---
 
-# Depuração sistemática
+# Systematic debugging
 
-Achar a causa real antes de corrigir. Correção no chute resolve o sintoma de hoje e cria o bug de amanhã.
+Find the real cause before fixing anything. A guesswork fix solves today's symptom and creates tomorrow's bug.
 
-## Processo
+## Process
 
-1. **Reproduza.** Rode o caso que falha e veja falhar com os próprios olhos. Anote entrada exata, ambiente e mensagem completa. Bug que não reproduz não está depurado, está escondido.
-2. **Leia o erro inteiro.** Stack trace, código de saída e log ao redor. A causa costuma estar escrita; pular a leitura é o atalho mais caro da programação.
-3. **Isole.** Corte o problema ao meio: é front ou back, código novo ou antigo, dado ou lógica, ambiente local ou publicado? Teste cada metade com a menor experiência possível.
-4. **Forme uma hipótese por vez** e teste ela. Mudou três coisas e funcionou? Você não sabe o que corrigiu, e o bug volta.
-5. **Confira o que mudou.** Último commit, deploy, atualização de dependência, variável de ambiente, dado novo. "Funcionava ontem" quase sempre tem um diff responsável.
-6. **Corrija a causa**, não o sintoma. Se a correção é um desvio, documente por que o caminho principal não foi corrigido.
-7. **Prove a correção.** Rode o caso que falhava, depois os casos vizinhos que poderiam quebrar com a correção. Se existe suíte de testes, rode ela.
-8. **Registre.** Um teste que cobre o bug ou um comentário curto na causa. Bug sem registro volta em outra roupa.
+1. **Reproduce it.** Run the failing case and watch it fail with your own eyes. Note the exact input, environment, and full message. A bug you cannot reproduce is not debugged, it is hidden.
+2. **Read the whole error.** Stack trace, exit code, and the surrounding log. The cause is usually written down; skipping the reading is the most expensive shortcut in programming.
+3. **Isolate it.** Cut the problem in half: is it front end or back end, new code or old, data or logic, local environment or deployed? Test each half with the smallest possible experiment.
+4. **Form one hypothesis at a time** and test it. Changed three things and it worked? You do not know what fixed it, and the bug will come back.
+5. **Check what changed.** Last commit, deploy, dependency update, environment variable, new data. "It worked yesterday" almost always has a diff responsible.
+6. **Fix the cause**, not the symptom. If the fix is a workaround, document why the main path was not fixed.
+7. **Prove the fix.** Run the case that was failing, then the neighboring cases that could break because of the fix. If there is a test suite, run it.
+8. **Record it.** A test that covers the bug or a short comment at the cause. A bug with no record comes back wearing different clothes.
 
-## Ferramentas por tipo de problema
+## Tools by problem type
 
-- **Erro em produção:** log do servidor primeiro, com horário e requisição. Reproduzir local sem o dado real costuma falhar.
-- **Intermitente:** procure concorrência, ordem de execução, cache, fuso horário e limite de taxa. Registre mais contexto em vez de tentar mais vezes.
-- **Só na máquina do usuário:** versão, sistema operacional, caminho de instalação, antivírus, rede. Peça a informação exata em vez de adivinhar.
-- **Performance:** meça antes de otimizar. Perfil ou tempo por etapa mostra onde o tempo vai; otimizar no olho costuma mirar no lugar errado.
+- **Error in production:** server log first, with timestamp and request. Reproducing locally without the real data usually fails.
+- **Intermittent:** look for concurrency, execution order, caching, time zones, and rate limits. Record more context instead of trying more times.
+- **Only on the user's machine:** version, operating system, install path, antivirus, network. Ask for the exact information instead of guessing.
+- **Performance:** measure before optimizing. A profile or per-step timing shows where the time goes; optimizing by eye usually aims at the wrong place.
 
-## Armadilhas
+## Pitfalls
 
-- **Corrigir sem reproduzir.** Sem ver falhar, não há como saber se corrigiu.
-- **Mudar várias coisas juntas.** Funciona e ninguém sabe por quê; quebra e ninguém sabe o quê.
-- **Culpar cache, rede ou usuário sem prova.** Às vezes é, mas prove com um teste, não com convicção.
-- **Apagar o estado para "resolver".** Apagar sessão, banco ou pasta pode esconder a causa e destruir a evidência. Antes de apagar qualquer coisa do usuário, confirme com ele.
+- **Fixing without reproducing.** Without seeing it fail, there is no way to know whether you fixed it.
+- **Changing several things at once.** It works and nobody knows why; it breaks and nobody knows what.
+- **Blaming the cache, the network, or the user without proof.** Sometimes it is, but prove it with a test, not with conviction.
+- **Deleting state to "solve" it.** Deleting a session, database, or folder can hide the cause and destroy the evidence. Before deleting anything of the user's, confirm with them.
 
-## Checklist final
+## Final checklist
 
-- [ ] Bug reproduzido antes da correção
-- [ ] Causa identificada e explicada em uma frase
-- [ ] Caso original e vizinhos testados depois
-- [ ] Teste ou registro deixado para não voltar
+- [ ] Bug reproduced before the fix
+- [ ] Cause identified and explained in one sentence
+- [ ] Original and neighboring cases tested afterward
+- [ ] Test or record left behind so it does not come back
