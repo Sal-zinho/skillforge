@@ -1,6 +1,6 @@
 # Skillforge
 
-[![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
+[![Skills](https://img.shields.io/badge/skills-28-blue)](https://github.com/Sal-zinho/skillforge)
 [![Licença: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Agentes compatíveis](https://img.shields.io/badge/agents-Muse%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Gemini%20CLI-purple)](https://agentskills.io/specification)
 
@@ -86,6 +86,7 @@ Use `--projeto` para instalar em `./.claude` em vez de `~/.claude`. Skills, agen
 | [pix-checkout](skills/pix-checkout/SKILL.md) | Checkout Pix direto, com gerador de payload incluído |
 | [brazil-online-store](skills/brazil-online-store/SKILL.md) | Loja virtual brasileira com catálogo, checkout e entrega digital |
 | [copy-that-sells](skills/copy-that-sells/SKILL.md) | Copy de venda para página, anúncio, loja e WhatsApp |
+| [escrita-segura-banco](skills/escrita-segura-banco/SKILL.md) | Escrita segura em banco e tuning que prova o mesmo resultado: escopo e autorização declarados, chaves-alvo validadas na mesma transação, rollback em divergência e equivalência do conjunto completo de linhas antes de medir performance |
 
 ### Construir e corrigir
 
