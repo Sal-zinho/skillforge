@@ -1,6 +1,6 @@
 # Skillforge
 
-[![Skills](https://img.shields.io/badge/skills-27-blue)](https://github.com/Sal-zinho/skillforge)
+[![Skills](https://img.shields.io/badge/skills-28-blue)](https://github.com/Sal-zinho/skillforge)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 [![Compatible agents](https://img.shields.io/badge/agents-Muse%20%7C%20Claude%20Code%20%7C%20Codex%20%7C%20Cursor%20%7C%20Copilot%20%7C%20Gemini%20CLI-purple)](https://agentskills.io/specification)
 
@@ -126,6 +126,7 @@ Bonus skills written in Portuguese for Brazilian workflows. They are additional 
 | [video-tiktok](skills/video-tiktok/SKILL.md) | Vertical video with Portuguese narration and captions |
 | [commit-messages](skills/commit-messages/SKILL.md) | Commits and PRs in Portuguese |
 | [readme-writing](skills/readme-writing/SKILL.md) | READMEs that work and attract contributors |
+| [escrita-segura-banco](skills/escrita-segura-banco/SKILL.md) | Safe SQL writes and tuning that proves the same result: declared scope and authorization, target keys validated in the same transaction, rollback on divergence, full row-set equivalence before measuring performance |
 
 Illustrative bonus example: with `pix-checkout`, a Pix payload follows the EMV/BR Code standard with CRC16 from the bundled generator instead of invented fields a bank rejects; with `whatsapp-baileys-bot`, the Baileys session persists to disk and reconnects with backoff instead of asking for a QR code after every restart.
 
